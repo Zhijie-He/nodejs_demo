@@ -4,11 +4,11 @@ export function hasStudio(role) {
 }
 
 export function landingPage(role) {
-  return hasStudio(role) ? 'manage' : 'travel'
+  return hasStudio(role) ? 'manage' : 'account'
 }
 
 export function memberPage(route, role) {
-  if (route === 'account') return 'account'
+  if (route === 'account' || route === 'settings') return route
   if (route === 'login' || route === 'register') return landingPage(role)
-  return hasStudio(role) ? route : 'travel'
+  return hasStudio(role) ? route : 'account'
 }

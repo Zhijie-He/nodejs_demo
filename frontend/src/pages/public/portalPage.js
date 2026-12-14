@@ -19,11 +19,11 @@ function accountLinks(){
    let role
    try { role=JSON.parse(localStorage.getItem('currentUser'))?.role } catch { /* stale cache */ }
    if(hasStudio(role)) return link('manage',t('工作台','Studio'),'primary')
-   return link('account',t('我的账号','Account'),'primary')
+   return link('account',t('我的旅程','My trips'),'primary')
  }
  return link('login',t('登录','Sign in'))+link('register',t('注册','Join'),'primary')
 }
-function header(page){return `<header class="site-header"><a class="wordmark" href="#home" aria-label="EU Cottage home"><span class="brand-symbol"><img src="assets/logos/eucottage-brand.png" alt=""></span><span class="brand-wording">EU Cottage<small>CHINA TECH TRIP</small></span></a><nav aria-label="${t('主导航','Main navigation')}" id="navigation">${navItems.map(([id,zh,en])=>`<a ${(page===id || (id==='travel' && content?.activities?.some(a=>a.id===page)))?'aria-current="page"':''} href="#${id}">${t(zh,en)}</a>`).join('')}</nav><div class="header-tools"><div class="language-switch" aria-label="Language"><button data-lang="zh" aria-pressed="${language()==='zh'}">中</button><span>/</span><button data-lang="en" aria-pressed="${language()==='en'}">EN</button></div><div class="member-links">${accountLinks()}</div><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t('菜单','Menu')}">☰</button></div></header>`}
+export function header(page){return `<header class="site-header"><a class="wordmark" href="#home" aria-label="EU Cottage home"><span class="brand-symbol"><img src="assets/logos/eucottage-brand.png" alt=""></span><span class="brand-wording">EU Cottage<small>CHINA TECH TRIP</small></span></a><nav aria-label="${t('主导航','Main navigation')}" id="navigation">${navItems.map(([id,zh,en])=>`<a ${(page===id || (id==='travel' && content?.activities?.some(a=>a.id===page)))?'aria-current="page"':''} href="#${id}">${t(zh,en)}</a>`).join('')}</nav><div class="header-tools"><div class="language-switch" aria-label="Language"><button data-lang="zh" aria-pressed="${language()==='zh'}">中</button><span>/</span><button data-lang="en" aria-pressed="${language()==='en'}">EN</button></div><div class="member-links">${accountLinks()}</div><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t('菜单','Menu')}">☰</button></div></header>`}
 function footer(){return `<footer class="site-footer"><div class="footer-top"><a href="#home" class="footer-brand" aria-label="EU Cottage home"><img src="assets/logos/eucottage-lockup.svg" alt="欧小圈 EU Cottage"></a><div class="footer-contact"><a href="#account">${t('我的账号','My account')}</a><span>${t('行程咨询与活动合作','Trip enquiries & collaboration')}</span><a href="mailto:contact@eucottage.com">contact@eucottage.com ↗</a></div>${link('#travel','探索旅程','Explore our journeys')}</div><div class="footer-bottom"><span>© 2026 EU Cottage</span><span>Europe ↔ China</span><span>${t('科技 · 创业 · 文化','Technology · Entrepreneurship · Culture')}</span></div></footer>`}
 
 
@@ -45,6 +45,12 @@ export async function renderPortalPage(route='home') {
  const requested=route==='hangzhou-2027'?'journey-2027':route
  if(!pages[requested]&&(requested.startsWith('journey-')||requested.startsWith('activity-')))pages[requested]=unavailable
  const page=pages[requested]?requested:'home'
+ if(content.activities.some(a=>a.id===page) && !location.search.includes('preview')){
+  try{
+   const user=JSON.parse(localStorage.getItem('currentUser'))
+   if(user?.id && localStorage.getItem('token'))localStorage.setItem('trip:last:'+user.id,page)
+  }catch{ /* Browsing remains available without local history. */ }
+ }
 
  document.documentElement.lang=language()==='en'?'en':'zh-CN';
  document.title=t('EU Cottage · 中欧科技与创新之旅','EU Cottage · China Tech Trip');

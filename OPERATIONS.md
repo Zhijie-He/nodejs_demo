@@ -101,6 +101,6 @@ npm start 保留原本机数据库和环境，默认不开放注册。ENABLE_PUB
 
 ## T18 · 当前默认启动方式
 
-在 ~/Desktop/Python_project/unitree/nodejs_demo 的 codex/integration 执行 npm start，使用 http://localhost:3000/ 。首页右上角提供登录和注册。/#register 注册、/#login 登录、/#account 个人中心、/#manage 管理后台。切换账号前先退出，或使用独立浏览器会话。localhost 和 127.0.0.1 的浏览器会话分开保存。
+在 ~/Desktop/Python_project/unitree/nodejs_demo 的 codex/integration 执行 npm start，使用 http://localhost:3000/ 。首页右上角提供登录和注册。/#register 注册、/#login 登录、/#account 我的旅程、/#settings 账号设置、/#manage 管理后台。切换账号前先退出，或使用独立浏览器会话。localhost 和 127.0.0.1 的浏览器会话分开保存。
 
 保留 backend/database/events.db，启动时按需新增 user_profiles 保存显示名称。已有账号与密码不变。本机已配置被忽略的 backend/.env.local，仅含 ENABLE_PUBLIC_REGISTRATION=1。其他开发机如需开启可同样配置并重启，已有环境变量及 backend/.env 优先。生产 NODE_ENV=production 不加载 .env.local，未设开关时注册关闭。不得上传本地环境文件、数据库和备份。npm run local 仅保留给需要空白测试库的开发人员。线上代理问题和 HTTPS 需在发布前另行核实。

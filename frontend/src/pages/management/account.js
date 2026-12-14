@@ -104,13 +104,13 @@ export function renderAccountError(){
   panel(text('暂时无法加载账号','Account unavailable'),`<button type="button" class="submit">${text('重新加载','Reload')}</button>`).querySelector('button.submit').onclick=()=>location.reload()
 }
 export function renderAccount(user){
-  const form=panel(text('个人中心','Your account'),`
+  const form=panel(text('账号设置','Account settings'),`
     <p id="account-name"></p>
     <label>${text('显示名称','Display name')}<input name="displayName" maxlength="40" autocomplete="nickname"></label>
     <button class="submit">${text('保存资料','Save profile')}</button>
     <p role="status"></p>
     <div class="actions">
-    <a href="#travel">${text('科技旅程','Journeys')} ↗</a>
+    <a href="#account">${text('个人首页','My journeys')} ↗</a>
     ${user.role!=='user'?`<a href="#manage">${text('管理后台','Studio')} ↗</a>`:''}
     <button type="button" id="change">${text('修改密码','Change password')}</button>
     <button type="button" id="logout">${text('退出登录','Sign out')}</button></div>`)

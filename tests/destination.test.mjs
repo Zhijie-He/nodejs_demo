@@ -11,8 +11,8 @@ test('staff land directly in the studio and can still open the account page',()=
 })
 test('ordinary and unknown roles never land in the studio',()=>{
   for (const role of ['user',undefined,'other']) {
-    assert.equal(landingPage(role),'travel')
-    for (const route of ['login','register','manage','content','legacy-events']) assert.equal(memberPage(route,role),'travel')
+    assert.equal(landingPage(role),'account')
+    for (const route of ['login','register','manage','content','legacy-events']) assert.equal(memberPage(route,role),'account')
     assert.equal(memberPage('account',role),'account')
   }
 })
