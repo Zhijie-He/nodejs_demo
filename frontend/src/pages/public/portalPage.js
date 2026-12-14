@@ -1,3 +1,4 @@
+import { hasStudio } from '../management/destination.mjs'
 import {renderActivity,activityStatus,renderActivityBlock} from './activityTemplate.mjs'
 import { content, loadContent, escape as escapeContent, contentFeedback, contentOrganisations } from './contentStore.js'
 import { enhancePortal } from './interactions.js'
@@ -14,7 +15,12 @@ const link = (url,zh,en,cls='text-link') => `<a class="${cls}" href="${url}">${t
 const navItems = [['home','首页','Home'],['travel','科技旅程','Our journeys'],['incubation','创新交流','Innovation'],['about','关于我们','About']]
 function accountLinks(){
  const link=(hash,label,primary='')=>`<a class="member-link ${primary}" href="#${hash}">${label}</a>`
- if(localStorage.getItem('token'))return link('account',t('我的账号','Account'),'primary')
+ if(localStorage.getItem('token')){
+   let role
+   try { role=JSON.parse(localStorage.getItem('currentUser'))?.role } catch { /* stale cache */ }
+   if(hasStudio(role)) return link('manage',t('工作台','Studio'),'primary')
+   return link('account',t('我的账号','Account'),'primary')
+ }
  return link('login',t('登录','Sign in'))+link('register',t('注册','Join'),'primary')
 }
 function header(page){return `<header class="site-header"><a class="wordmark" href="#home" aria-label="EU Cottage home"><span class="brand-symbol"><img src="assets/logos/eucottage-brand.png" alt=""></span><span class="brand-wording">EU Cottage<small>CHINA TECH TRIP</small></span></a><nav aria-label="${t('主导航','Main navigation')}" id="navigation">${navItems.map(([id,zh,en])=>`<a ${(page===id || (id==='travel' && content?.activities?.some(a=>a.id===page)))?'aria-current="page"':''} href="#${id}">${t(zh,en)}</a>`).join('')}</nav><div class="header-tools"><div class="language-switch" aria-label="Language"><button data-lang="zh" aria-pressed="${language()==='zh'}">中</button><span>/</span><button data-lang="en" aria-pressed="${language()==='en'}">EN</button></div><div class="member-links">${accountLinks()}</div><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t('菜单','Menu')}">☰</button></div></header>`}

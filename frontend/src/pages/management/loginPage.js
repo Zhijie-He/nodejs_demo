@@ -1,3 +1,4 @@
+import { landingPage } from './destination.mjs'
 import { panel, bind, field, passField, request, clearSession, text, showJoin } from './account.js'
 import { loginUser } from '@/api/usersApi.js'
 
@@ -15,7 +16,7 @@ export function renderLoginPage(studio = ['#manage','#content','#legacy-events']
     localStorage.setItem('token',result.token)
     localStorage.setItem('currentUser',JSON.stringify(result.user))
     if (result.user.mustChangePassword) return renderPasswordChange()
-    const target = studio && result.user.role !== 'user' ? '#manage' : '#account'
+    const target = '#' + landingPage(result.user.role)
     if (location.hash === target) location.reload()
     else location.replace(target)
   })

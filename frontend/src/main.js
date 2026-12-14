@@ -1,3 +1,4 @@
+import { memberPage } from './pages/management/destination.mjs'
 import { renderRegistration, renderAccount, clearSession, renderAccountError } from './pages/management/account.js'
 import { renderLoginPage, renderPasswordChange } from '@/pages/management/loginPage.js'
 import { getCurrentUser } from '@/api/usersApi.js'
@@ -18,7 +19,9 @@ async function startApp() {
     if (!current()) return
     localStorage.setItem('currentUser',JSON.stringify(user))
     if (user.mustChangePassword) return renderPasswordChange()
-    if (!studio || user.role === 'user') return renderAccount(user)
+    const destination = memberPage(route,user.role)
+    if (destination !== route) return location.replace('#' + destination)
+    if (destination === 'account') return renderAccount(user)
     if (route === 'legacy-events') {
       const {renderEventsPage} = await import('@/pages/management/eventsPage.js')
       if (current()) await renderEventsPage()
