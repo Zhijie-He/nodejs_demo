@@ -71,6 +71,7 @@ export function purgeActivity(content,id){
 export function publicContent(input){
  const c=migrateContent(input)
  c.activities=c.activities.filter(a=>a.visibility==='public'&&!a.deletedAt)
+ for(const activity of c.activities) activity.feedback=activity.feedback.filter(f=>f.approved===true)
  return projectLegacy(c)
 }
 

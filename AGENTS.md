@@ -4,7 +4,7 @@
 
 ## 每次启动
 
-1. 工作根目录是包含本文件、backend/server.js、frontend/src/main.js 和 tests 的 nodejs_demo。若从 China Tech Trip 启动，先进入其 nodejs_demo 子目录。不要在上层初始化 Git、扫描业务证件或把其他原型当主站。
+1. 工作根目录是包含本文件、backend/server.js、frontend/src/main.js 和 tests 的 nodejs_demo。维护主目录为 ~/Desktop/Python_project/unitree/nodejs_demo，China Tech Trip 下的副本仅用于审计对照。不要在上层初始化 Git、扫描业务证件或把其他原型当主站。
 2. 依次读取 [愿景](VISION.md)、[进度](PROGRESS.md)、[任务](TASKS.md)、[路线图](ROADMAP.md)、[决策](DECISIONS.md)、[运营](OPERATIONS.md)。首次接手、版本变化或涉及部署时查 [审计](AUDIT.md)。检查 git rev-parse --show-toplevel、git status -sb、git branch -avv、git remote -v、git log -5 --oneline，远端地址先脱敏。以实际文件、测试、提交为准，记录与文档的偏差。
 3. 明确指派优先。自主运行时执行 node scripts/project-check.mjs，按 TASKS 规则选一项，复核依赖、授权、基线、预期文件、验收与退出条件。无可做任务则报告并退出，不为产量改代码。当前自动调度关闭，检查器只读。
 4. 操作前按 OPERATIONS 获取共享写锁，确认当前分支和未提交文件。发现他人改动、锁冲突、上次未完成或原仓库继续演进时，先保护现场，做只读核对；不覆盖、不自动 stash/reset/clean、不切走他人的分支。只暂停受影响的操作。

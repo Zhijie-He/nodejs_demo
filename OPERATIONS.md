@@ -4,7 +4,7 @@
 
 ## 1. 开发入口与测试矩阵
 
-工作目录为 China Tech Trip/nodejs_demo。原始本地仓库只作差异对照。此克隆无远端，main 固定为审计时的基线。先查看 [工作规范](AGENTS.md) 与 [进度](PROGRESS.md)。
+工作目录为 ~/Desktop/Python_project/unitree/nodejs_demo，origin 指向主仓库。China Tech Trip 下的副本仅作审计对照。先查看 [工作规范](AGENTS.md) 与 [进度](PROGRESS.md)。
 
 ```sh
 git status -sb

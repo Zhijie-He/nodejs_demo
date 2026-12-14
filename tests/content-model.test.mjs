@@ -40,3 +40,14 @@ test('public content excludes drafts and trash including feedback and legacy fie
  assert.equal(c.activities.length,3)
  trashActivity(c,'journey-2027');assert.equal(publicContent(c).activities.length,0)
 })
+
+test('only explicitly approved feedback reaches either public representation',()=>{
+ const draft=migrateContent(seed)
+ draft.activities[0].feedback=[{name:'fixture',text:'visible',approved:true},
+  {name:'fixture',text:'private-one',approved:false},{name:'fixture',text:'private-two'}]
+ const result=publicContent(draft)
+ assert.equal(JSON.stringify(result).includes('private-'),false)
+ assert.equal(result.activities[0].feedback.length,1)
+ assert.ok(result.feedback.some(f=>f.text==='visible'))
+ assert.equal(draft.activities[0].feedback.length,3)
+})
