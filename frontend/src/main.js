@@ -1,47 +1,39 @@
-import { renderRegistration, renderAccount } from './pages/management/account.js'
-import { renderContentPage } from '@/pages/management/contentPage.js'
+import { renderRegistration, renderAccount, clearSession, renderAccountError } from './pages/management/account.js'
 import { renderLoginPage, renderPasswordChange } from '@/pages/management/loginPage.js'
-import { renderEventsPage } from '@/pages/management/eventsPage.js'
-import { renderPortalPage } from '@/pages/public/portalPage.js'
 import { getCurrentUser } from '@/api/usersApi.js'
+import { renderPortalPage } from '@/pages/public/portalPage.js'
 
-async function renderManagement(legacy = false) {
-  const token = localStorage.getItem('token')
-
-  if (!token) {
-    renderLoginPage()
-    return
-  }
-
-  try {
-    const user = await getCurrentUser()
-    localStorage.setItem('currentUser', JSON.stringify(user))
-    if(user.mustChangePassword){renderPasswordChange();return}
-    if(['owner','admin','editor','viewer'].includes(user.role)) { if(legacy) await renderEventsPage(); else await renderContentPage() }
-    else renderAccount(user)
-  } catch (error) {
-    localStorage.removeItem('token')
-    localStorage.removeItem('currentUser')
-    renderLoginPage()
-  }
-}
-
+const memberRoutes = ['login','account','register','manage','content','legacy-events']
 async function startApp() {
   document.body.classList.remove('portal-body')
-  const route = window.location.hash.slice(1) || 'home'
-
-  if (route === 'register' && !localStorage.getItem('token')) return renderRegistration()
-  if (route === 'account' || route === 'register') return renderManagement()
-  if (route === 'content') { await renderManagement(); return }
-  if (route === 'legacy-events') { await renderManagement(true); return }
-
-  if (route === 'manage') {
-    await renderManagement()
-    return
+  const route = location.hash.slice(1) || 'home'
+  if (!memberRoutes.includes(route)) return renderPortalPage(route)
+  window.scrollTo(0,0)
+  const studio = ['manage','content','legacy-events'].includes(route)
+  const signedOut = () => route === 'register' ? renderRegistration() : renderLoginPage(studio)
+  if (!localStorage.getItem('token')) return signedOut()
+  const current = () => location.hash === '#' + route
+  try {
+    const user = await getCurrentUser()
+    if (!current()) return
+    localStorage.setItem('currentUser',JSON.stringify(user))
+    if (user.mustChangePassword) return renderPasswordChange()
+    if (!studio || user.role === 'user') return renderAccount(user)
+    if (route === 'legacy-events') {
+      const {renderEventsPage} = await import('@/pages/management/eventsPage.js')
+      if (current()) await renderEventsPage()
+    } else {
+      const {renderContentPage} = await import('@/pages/management/contentPage.js')
+      if (current()) await renderContentPage()
+    }
+  } catch (error) {
+    if (!current()) return
+    if (error.status === 401) {
+      clearSession()
+      return signedOut()
+    }
+    renderAccountError()
   }
-
-  await renderPortalPage(route)
 }
-
 window.addEventListener('hashchange', startApp)
 startApp()

@@ -1,7 +1,41 @@
-import { showRegistrationLink, renderAccount } from './account.js'
-import {request} from './studioTools.js'
+import { panel, bind, field, passField, request, clearSession, text, showJoin } from './account.js'
 import { loginUser } from '@/api/usersApi.js'
-import { renderContentPage } from './contentPage.js'
-export function renderLoginPage(){document.getElementById('app').innerHTML=`<main class="admin-login"><section class="login-story"><a href="#home" class="login-brand">EU Cottage <span>CHINA TECH TRIP</span></a><div><span class="login-eyebrow">CONTENT STUDIO</span><h1>China Tech Trip<br>管理后台</h1></div><small>Technology · Culture · Exchange</small></section><section class="login-form-panel"><form id="admin-login-form"><span class="login-eyebrow">账号登录</span><h2>登录 EU Cottage</h2><label>用户名<input name="username" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><p id="login-status" role="alert"></p><button type="submit">登录 <span>↗</span></button><a hidden id="registration-link" href="#register">创建个人账号 →</a><br><a href="#home">← 返回网站</a></form></section></main>`;showRegistrationLink(document.getElementById('registration-link'));document.getElementById('admin-login-form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const button=form.querySelector('button');button.disabled=true;const status=document.getElementById('login-status');status.textContent='正在登录…';try{const d=await loginUser({username:form.username.value.trim(),password:form.password.value});if(!form.isConnected)return;localStorage.setItem('token',d.token);localStorage.setItem('currentUser',JSON.stringify(d.user));if(d.user.mustChangePassword){renderPasswordChange();return}if(d.user.role==='user'){renderAccount(d.user);return}await renderContentPage()}catch(error){status.textContent=error.message==='Failed to fetch'?'无法连接后端。请运行 npm start，并通过3000端口访问。':error.message;button.disabled=false}}}
 
-export function renderPasswordChange(){document.getElementById('app').innerHTML=`<main class="admin-login"><section class="login-story"><h1>设置你自己的密码。</h1><p>这是临时密码账号的首次登录。更新密码后即可开始工作。</p></section><section class="login-form-panel"><form id="change-password"><h2>修改临时密码</h2><label>临时密码<input name="currentPassword" type="password" autocomplete="current-password" required></label><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="12" required></label><p>至少12位。修改后需要重新登录。</p><p role="alert"></p><button type="submit">保存新密码</button><button type="button" id="password-back">返回登录</button></form></section></main>`;document.querySelector('#password-back').onclick=()=>{localStorage.removeItem('token');renderLoginPage()};document.querySelector('#change-password').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('[type=submit]');b.disabled=true;try{await request('users/password','POST',Object.fromEntries(new FormData(f)));localStorage.removeItem('token');localStorage.removeItem('currentUser');renderLoginPage();document.querySelector('#login-status').textContent='密码已更新，请使用新密码登录'}catch(error){f.querySelector('[role=alert]').textContent=error.message}finally{b.disabled=false}}}
+export function renderLoginPage(studio = ['#manage','#content','#legacy-events'].includes(location.hash)) {
+  const form = panel(studio ? text('团队登录','Team sign in') : text('欢迎回来','Welcome back'), `
+    ${field('username',text('用户名','Username'))}
+    ${passField('password',text('密码','Password'),true)}
+    <button class="submit">${text('登录','Sign in')} ↗</button>
+    <a href="#register" hidden id="registration-link">${text('没有账号？创建个人账号','Create a personal account')}</a>`)
+  form.id='admin-login-form'
+  showJoin(form.querySelector('#registration-link'))
+  bind(form,async ({username,password})=>{
+    const result = await loginUser({username:username.trim(),password})
+    if (!form.isConnected) return
+    localStorage.setItem('token',result.token)
+    localStorage.setItem('currentUser',JSON.stringify(result.user))
+    if (result.user.mustChangePassword) return renderPasswordChange()
+    const target = studio && result.user.role !== 'user' ? '#manage' : '#account'
+    if (location.hash === target) location.reload()
+    else location.replace(target)
+  })
+}
+
+export function renderPasswordChange(required=true) {
+  const form = panel(text('修改密码','Change password'),`
+    ${passField('currentPassword',text('当前密码','Current password'),true)}
+    ${passField('password',text('新密码','New password'))}
+    ${passField('confirm',text('确认新密码','Confirm new password'))}
+    <button class="submit">${text('保存并重新登录','Save and sign in again')}</button>
+    <button type="button" id="back">${required?text('退出登录','Sign out'):text('取消','Cancel')}</button>`)
+  form.querySelector('#back').onclick=async()=>{
+    if(!required) return location.reload()
+    try { await request('users/logout','POST',{}) } finally { clearSession(); location.reload() }
+  }
+  bind(form,async ({currentPassword,password})=>{
+    await request('users/password','POST',{currentPassword,password})
+    clearSession()
+    renderLoginPage()
+    document.querySelector('#login-status').textContent=text('密码已更新，请重新登录。','Password updated. Please sign in again.')
+  })
+}

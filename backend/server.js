@@ -1,4 +1,8 @@
-require('dotenv').config()
+const dotenv = require('dotenv')
+dotenv.config({quiet:true})
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config({path:require('path').join(__dirname,'.env.local'),quiet:true})
+}
 
 const express = require('express')
 const cors = require('cors')

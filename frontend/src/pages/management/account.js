@@ -1,81 +1,135 @@
 import { registerUser } from '../../api/usersApi.js'
-import { request } from './studioTools.js'
+import { readApiResponse } from '../../api/readApiResponse.mjs'
 
-const registrationOpen = async () => {
-  const response = await fetch('/api/users/registration', {cache:'no-store'})
-  return response.ok && (await response.json()).enabled === true
+export function text(zh,en) {
+  const pref=localStorage.getItem('trip-language')
+  return (pref ? pref==='zh' : navigator.language.startsWith('zh')) ? zh : en
 }
-
-export async function showRegistrationLink(link) {
-  try { link.hidden = !(await registrationOpen()) } catch { link.hidden = true }
+export function clearSession(){
+  localStorage.removeItem('token')
+  localStorage.removeItem('currentUser')
 }
-
-function panel(title, fields) {
-  const app = document.querySelector('#app')
-  app.innerHTML = `<main class="admin-login">
-    <section class="login-story">
-      <a href="#home" class="login-brand">EU Cottage <span>CHINA TECH TRIP</span></a>
-      <div><h1>中欧科技与文化之旅</h1><p>Technology · Culture · Exchange</p></div>
-      <small>EU Cottage</small>
-    </section>
-    <section class="login-form-panel"><form>
-      <span class="login-eyebrow">EU COTTAGE / ACCOUNT</span><h2>${title}</h2>
-      ${fields}
-      <p id="login-status" role="alert"></p>
-      <a href="#home">← 返回网站</a>
-    </form></section>
-  </main>`
-  return app.querySelector('form')
+export async function request(path,method,body){
+  const response=await fetch('/api/'+path,{
+    method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('token')},
+    body:JSON.stringify(body)
+  })
+  return readApiResponse(response)
 }
-
-export async function renderRegistration() {
-  const form = panel('创建个人账号', `
-    <p>注册后可使用个人账号，不授予后台管理权限。</p>
-    <label>用户名<input name="username" minlength="2" maxlength="60" autocomplete="username" required></label>
-    <label>密码（至少 12 位，最多 72 字节）<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
-    <label>确认密码<input name="confirm" type="password" autocomplete="new-password" required></label>
-    <button disabled>注册</button>
-    <a href="#account">已有账号？登录 →</a><br>`)
-  const status = form.querySelector('[role=alert]')
-  const button = form.querySelector('button')
-  form.onsubmit = async event => {
-    event.preventDefault()
-    if (button.disabled) return
-    const {username,password,confirm} = Object.fromEntries(new FormData(form))
-    if (password !== confirm) {
-      status.textContent = '两次密码不一致'
-      return
-    }
-    button.disabled = true
-    status.textContent = '正在注册…'
-    try {
-      await registerUser({username:username.trim(),password})
-      if (form.isConnected) {
-        panel('注册成功','<p>请使用刚才设置的用户名和密码登录。</p><a href="#account">立即登录 →</a><br>')
-      }
-    } catch (error) {
-      status.textContent = error.message
-      button.disabled = false
+async function registrationOpen(){
+  const r=await fetch('/api/users/registration',{cache:'no-store'})
+  return (await readApiResponse(r)).enabled === true
+}
+export async function showJoin(link){
+  try {link.hidden=!(await registrationOpen())} catch {link.hidden=true}
+}
+export function field(name,label){
+  return `<label>${label}<input name="${name}" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>`
+}
+export function passField(name,label,current=false){
+  const hint=!current && name==='password' ? `<small>${text('至少 12 位，最多 72 字节','At least 12 characters, up to 72 bytes')}</small>`:''
+  return `<label for="pw-${name}">${label}</label><div class="secret">
+    <input id="pw-${name}" name="${name}" type="password" required ${current?'autocomplete="current-password"':'minlength="12" autocomplete="new-password"'}>
+    <button type="button" aria-controls="pw-${name}" aria-pressed="false">${text('显示','Show')}</button></div>${hint}`
+}
+export function panel(title,content){
+  document.documentElement.lang=text('zh-CN','en')
+  document.title=title+' · EU Cottage'
+  const app=document.getElementById('app')
+  app.innerHTML=`<main class="member-shell">
+    <aside><a href="#home" class="member-brand">EU Cottage</a>
+    <div><small>CHINA TECH TRIP &nbsp; / &nbsp; HANGZHOU</small>
+    <p>${text('从一次相遇，<br>到下一段旅程。','New encounters.<br>New journeys.')}</p></div></aside>
+    <section><form>
+    <div class="member-bar"><a href="#home">← ${text('返回首页','Home')}</a>
+    <button type="button" id="switch-language">${text('English','中文')}</button></div>
+    <h1>${title}</h1>${content}<p id="login-status" role="alert"></p>
+    </form></section></main>`
+  const form=app.querySelector('form')
+  form.querySelector('#switch-language').onclick=()=>{
+    localStorage.setItem('trip-language',text('en','zh'))
+    location.reload()
+  }
+  for(const button of form.querySelectorAll('.secret button')){
+    button.onclick=()=>{
+      const input=button.previousElementSibling
+      const visible=input.type==='password'
+      input.type=visible?'text':'password'
+      button.textContent=visible?text('隐藏','Hide'):text('显示','Show')
+      button.setAttribute('aria-pressed',String(visible))
     }
   }
-  try {
-    if (await registrationOpen()) button.disabled = false
-    else status.textContent = '当前未开放注册'
-  } catch { status.textContent = '暂时无法确认注册状态，请刷新重试。' }
+  return form
 }
-
-export function renderAccount(user) {
-  const form = panel('我的账号', `
-    <p id="account-name"></p><p>普通用户 · 无后台管理权限</p>
-    <a href="#travel">浏览科技旅程 →</a>
-    <button type="button">退出登录</button>`)
-  form.querySelector('#account-name').textContent = user.username
-  form.querySelector('button').onclick = async event => {
-    event.currentTarget.disabled = true
-    try { await request('users/logout','POST',{}) }
-    catch { window.alert('服务器未确认退出，将清除本机登录。') }
-    localStorage.removeItem('token')
-    localStorage.removeItem('currentUser')
-    location.hash = 'home'
+export function bind(form,action){
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    const submit=form.querySelector('.submit')
+    if(submit.disabled)return
+    const data=Object.fromEntries(new FormData(form))
+    const status=form.querySelector('[role=alert]')
+    if('confirm' in data && data.password!==data.confirm){
+      status.textContent=text('两次密码不一致','Passwords do not match')
+      return
+    }
+    submit.disabled=true
+    status.textContent=text('正在处理…','Please wait…')
+    try{
+      await action(data)
+      status.textContent=''
+    }catch(error){
+      status.textContent=error instanceof TypeError ? text('连接中断，请检查网络后重试。','Connection lost. Please try again.') : error.message
+    }finally{submit.disabled=false}
+  }
+}
+export async function renderRegistration(){
+  const form=panel(text('创建个人账号','Create your account'),`
+    ${field('username',text('用户名','Username'))}
+    <small>${text('2–60 位字母、数字或 _ . @ -','2–60 letters, digits or _ . @ -')}</small>
+    ${passField('password',text('密码','Password'))}
+    ${passField('confirm',text('确认密码','Confirm password'))}
+    <button class="submit" disabled>${text('注册','Register')} ↗</button>
+    <a href="#login">${text('已有账号？登录','Already registered? Sign in')}</a>`)
+  bind(form,async ({username,password})=>{
+    await registerUser({username:username.trim(),password})
+    if(form.isConnected)panel(text('注册成功','Account created'),`<a class="submit" href="#login">${text('立即登录','Sign in')} ↗</a>`)
+  })
+  const status=form.querySelector('[role=alert]')
+  try{
+    if(await registrationOpen())form.querySelector('.submit').disabled=false
+    else status.textContent=text('当前未开放注册','Registration is closed')
+  }catch{status.textContent=text('暂时无法确认注册状态，请刷新。','Please reload to check availability.')}
+}
+export function renderAccountError(){
+  panel(text('暂时无法加载账号','Account unavailable'),`<button type="button" class="submit">${text('重新加载','Reload')}</button>`).querySelector('button.submit').onclick=()=>location.reload()
+}
+export function renderAccount(user){
+  const form=panel(text('个人中心','Your account'),`
+    <p id="account-name"></p>
+    <label>${text('显示名称','Display name')}<input name="displayName" maxlength="40" autocomplete="nickname"></label>
+    <button class="submit">${text('保存资料','Save profile')}</button>
+    <p role="status"></p>
+    <div class="actions">
+    <a href="#travel">${text('科技旅程','Journeys')} ↗</a>
+    ${user.role!=='user'?`<a href="#manage">${text('管理后台','Studio')} ↗</a>`:''}
+    <button type="button" id="change">${text('修改密码','Change password')}</button>
+    <button type="button" id="logout">${text('退出登录','Sign out')}</button></div>`)
+  form.querySelector('#account-name').textContent=text('用户名 · ','Username · ')+user.username
+  form.elements.displayName.value=user.displayName||''
+  bind(form,async ({displayName})=>{
+    const saved=await request('users/me','PATCH',{displayName})
+    form.elements.displayName.value=saved.displayName
+    form.querySelector('[role=status]').textContent=text('已保存','Saved')
+  })
+  form.elements.displayName.oninput=()=>form.querySelector('[role=status]').textContent=''
+  form.querySelector('#change').onclick=async()=>{
+    const {renderPasswordChange}=await import('./loginPage.js')
+    if(form.isConnected)renderPasswordChange(false)
+  }
+  form.querySelector('#logout').onclick=async()=>{
+    try{await request('users/logout','POST',{})}
+    catch{window.alert(text('服务器未确认退出，将清除本机登录。','Only the local session could be cleared.'))}
+    clearSession()
+    location.replace('#home')
   }
 }

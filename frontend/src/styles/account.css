@@ -1,0 +1,51 @@
+.trip-site .member-links{display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:14px;font-weight:550}
+.trip-site .member-link{padding-block:11px}
+.trip-site .member-link.primary{padding:10px 17px;border-radius:24px;color:white;background:#194a3a}
+.member-link.primary:hover,.member-shell .submit:hover{background:#28624e}
+.member-shell{display:grid;grid-template-columns:46% 1fr;min-height:100svh;background:#fbfcf9;color:#173f34;font:15px/1.55 system-ui,sans-serif}
+.member-shell aside{display:flex;flex-direction:column;justify-content:space-between;padding:9%;background:linear-gradient(165deg,#042d29a6,transparent 46%,#062f28ed),url('/assets/west-lake-pavilion.jpg') center/cover;color:white}
+.member-shell .member-brand{color:white;font:600 28px system-ui;letter-spacing:-1px}
+.member-shell aside p{font-size:clamp(30px,3.6vw,66px);line-height:1.28;margin:20px 0;letter-spacing:-.035em}
+.member-shell aside small{letter-spacing:.14em;font-size:11px}
+.member-shell section{display:grid;place-items:center;padding:44px 8%;min-width:0}
+.member-shell form{width:min(100%,390px);min-width:0;overflow-wrap:anywhere}
+.member-shell h1{font-size:clamp(26px,3vw,36px);line-height:1.25;letter-spacing:-.035em;margin:36px 0 28px}
+.member-shell button,.member-shell a{font:inherit;color:#235746;background:none;border:none;padding:0;cursor:pointer;text-decoration:none}
+.member-shell button:hover,.member-shell a:hover{text-decoration:underline}
+.member-shell .member-bar,.member-shell .actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.member-shell label{display:block;margin:18px 0 6px;font-weight:550}
+.member-shell input{width:100%;min-width:0;background:white;color:#172c24;border:1px solid #c7d4cc;border-radius:9px;font-size:16px;padding:13px}
+.member-shell :focus-visible{outline:3px solid #659c84;outline-offset:2px}
+.member-shell form small{display:block;color:#576a61;margin-top:5px}
+.member-shell .secret{position:relative}
+.member-shell .secret input{padding-right:72px}
+.member-shell .secret button{position:absolute;right:0;top:0;bottom:0;padding:0 14px;font-size:14px}
+.member-shell .submit{display:block;border-radius:9px;padding:14px;text-align:center;color:white;background:#194a3a;width:100%;margin:24px 0 18px;font-weight:600}
+.member-shell .submit:disabled{opacity:.6}
+.member-shell [role=alert]{color:#ab392a}
+@media(max-width:1100px){
+ .trip-site .site-header{padding-inline:20px;gap:12px}
+ .trip-site .site-header nav{gap:14px;font-size:14px}
+ .trip-site .wordmark{font-size:22px}
+}
+@media(max-width:960px){
+ .trip-site .site-header{position:relative}
+ .trip-site .site-header nav:not(.is-open){display:none}
+ .trip-site .site-header nav.is-open{display:flex;position:absolute;inset:100% 0 auto;flex-direction:column;background:white;padding:16px 24px;z-index:20}
+ .trip-site .menu-toggle{display:block}
+}
+@media(max-width:700px){
+ .member-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ .member-shell aside{padding:22px 7%;background-position:center 45%}
+ .member-shell aside div{display:none}
+ .member-shell section{align-items:start;padding:28px 7%}
+ .member-shell h1{margin:24px 0}
+}
+@media(max-width:570px){
+ .trip-site .site-header{padding-inline:12px;gap:6px;height:76px}
+ .trip-site .header-tools,.trip-site .member-links{gap:8px;font-size:13px}
+ .trip-site .member-link.primary{padding:9px 12px}
+ .trip-site .wordmark{font-size:18px}
+ .trip-site .wordmark .brand-wording{display:none}
+ .trip-site .language-switch{gap:4px}
+}

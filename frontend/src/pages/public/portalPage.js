@@ -12,7 +12,12 @@ const detail = '#travel'
 const label = (s) => `<span class="eyebrow">${s}</span>`
 const link = (url,zh,en,cls='text-link') => `<a class="${cls}" href="${url}">${t(zh,en)} ${arrow}</a>`
 const navItems = [['home','首页','Home'],['travel','科技旅程','Our journeys'],['incubation','创新交流','Innovation'],['about','关于我们','About']]
-function header(page){return `<header class="site-header"><a class="wordmark" href="#home" aria-label="EU Cottage home"><span class="brand-symbol"><img src="assets/logos/eucottage-brand.png" alt=""></span><span class="brand-wording">EU Cottage<small>CHINA TECH TRIP</small></span></a><nav aria-label="${t('主导航','Main navigation')}" id="navigation">${navItems.map(([id,zh,en])=>`<a ${(page===id || (id==='travel' && content?.activities?.some(a=>a.id===page)))?'aria-current="page"':''} href="#${id}">${t(zh,en)}</a>`).join('')}</nav><div class="header-tools"><div class="language-switch" aria-label="Language"><button data-lang="zh" aria-pressed="${language()==='zh'}">中</button><span>/</span><button data-lang="en" aria-pressed="${language()==='en'}">EN</button></div><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t('菜单','Menu')}">☰</button></div></header>`}
+function accountLinks(){
+ const link=(hash,label,primary='')=>`<a class="member-link ${primary}" href="#${hash}">${label}</a>`
+ if(localStorage.getItem('token'))return link('account',t('我的账号','Account'),'primary')
+ return link('login',t('登录','Sign in'))+link('register',t('注册','Join'),'primary')
+}
+function header(page){return `<header class="site-header"><a class="wordmark" href="#home" aria-label="EU Cottage home"><span class="brand-symbol"><img src="assets/logos/eucottage-brand.png" alt=""></span><span class="brand-wording">EU Cottage<small>CHINA TECH TRIP</small></span></a><nav aria-label="${t('主导航','Main navigation')}" id="navigation">${navItems.map(([id,zh,en])=>`<a ${(page===id || (id==='travel' && content?.activities?.some(a=>a.id===page)))?'aria-current="page"':''} href="#${id}">${t(zh,en)}</a>`).join('')}</nav><div class="header-tools"><div class="language-switch" aria-label="Language"><button data-lang="zh" aria-pressed="${language()==='zh'}">中</button><span>/</span><button data-lang="en" aria-pressed="${language()==='en'}">EN</button></div><div class="member-links">${accountLinks()}</div><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t('菜单','Menu')}">☰</button></div></header>`}
 function footer(){return `<footer class="site-footer"><div class="footer-top"><a href="#home" class="footer-brand" aria-label="EU Cottage home"><img src="assets/logos/eucottage-lockup.svg" alt="欧小圈 EU Cottage"></a><div class="footer-contact"><a href="#account">${t('我的账号','My account')}</a><span>${t('行程咨询与活动合作','Trip enquiries & collaboration')}</span><a href="mailto:contact@eucottage.com">contact@eucottage.com ↗</a></div>${link('#travel','探索旅程','Explore our journeys')}</div><div class="footer-bottom"><span>© 2026 EU Cottage</span><span>Europe ↔ China</span><span>${t('科技 · 创业 · 文化','Technology · Entrepreneurship · Culture')}</span></div></footer>`}
 
 
@@ -41,6 +46,12 @@ export async function renderPortalPage(route='home') {
  document.getElementById('app').innerHTML=`<div class="trip-site">${header(page)}<main>${pages[page]()}</main>${footer()}</div>`;
  if(content?.settings?.email){const email=content.settings.email;document.querySelectorAll('a[href="mailto:contact@eucottage.com"]').forEach(a=>{a.href='mailto:'+email;a.innerHTML=a.innerHTML.replaceAll('contact@eucottage.com',escapeContent(email))})}
  if(new URLSearchParams(location.search).get('preview')==='draft'){const note=document.createElement('div');note.className='cms-preview-banner';note.textContent=t('草稿预览 · 尚未发布','Draft preview · Not published');document.querySelector('main').prepend(note)}
+ const joinLink=document.querySelector('.member-links a[href="#register"]')
+ if(joinLink){
+  joinLink.hidden=true
+  fetch('/api/users/registration',{cache:'no-store'}).then(r=>r.ok?r.json():null)
+   .then(data=>{joinLink.hidden=!data?.enabled}).catch(()=>{})
+ }
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{const y=window.scrollY;localStorage.setItem('trip-language',b.dataset.lang);renderPortalPage(page);window.scrollTo(0,y)});
  document.querySelector('.menu-toggle').onclick=e=>{const b=e.currentTarget;const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);document.getElementById('navigation').classList.toggle('is-open',open)};
  window.scrollTo(0,0);

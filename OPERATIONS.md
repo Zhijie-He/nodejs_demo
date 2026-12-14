@@ -98,3 +98,9 @@ npm test
 从原仓库 codex/integration 执行 npm run local。该命令只监听 127.0.0.1:33128，单独使用 backend/storage/local-test/test.sqlite 和上传目录。重启保留数据并使旧登录失效。打开 http://127.0.0.1:33128/#register 自助注册，普通用户不能进入 CMS。管理员可先停服务，再执行 npm run local:admin，按提示输入两次新密码，首次创建后无需重复。重启后访问 /#manage。使用不同浏览器会话分开测试。不要复用正式密码。
 
 npm start 保留原本机数据库和环境，默认不开放注册。ENABLE_PUBLIC_REGISTRATION=1 才开放。生产未启用，开放前需核对 HTTPS、代理下限流和账号恢复方式。当前按直连 IP 做进程内限流，反代后会共享额度。未接入邮件验证、找回密码或报名记录。
+
+## T18 · 当前默认启动方式
+
+在 ~/Desktop/Python_project/unitree/nodejs_demo 的 codex/integration 执行 npm start，使用 http://localhost:3000/ 。首页右上角提供登录和注册。/#register 注册、/#login 登录、/#account 个人中心、/#manage 管理后台。切换账号前先退出，或使用独立浏览器会话。localhost 和 127.0.0.1 的浏览器会话分开保存。
+
+保留 backend/database/events.db，启动时按需新增 user_profiles 保存显示名称。已有账号与密码不变。本机已配置被忽略的 backend/.env.local，仅含 ENABLE_PUBLIC_REGISTRATION=1。其他开发机如需开启可同样配置并重启，已有环境变量及 backend/.env 优先。生产 NODE_ENV=production 不加载 .env.local，未设开关时注册关闭。不得上传本地环境文件、数据库和备份。npm run local 仅保留给需要空白测试库的开发人员。线上代理问题和 HTTPS 需在发布前另行核实。

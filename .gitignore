@@ -20,3 +20,5 @@ npm-debug.log*
 .DS_Store
 # CMS uploads live outside the frontend deployment directory
 backend/storage/
+
+backend/.env.local

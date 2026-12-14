@@ -20,6 +20,7 @@ const ready=(async()=>{
    await run("INSERT INTO cms_migrations VALUES ('team-system-v1',?)",[new Date().toISOString()])
   })
  }
+ await run('CREATE TABLE IF NOT EXISTS user_profiles (user_id INTEGER PRIMARY KEY REFERENCES users(id), display_name TEXT NOT NULL)')
  await run('CREATE TABLE IF NOT EXISTS cms_audit (id INTEGER PRIMARY KEY, actor_id INTEGER, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT, detail TEXT, created_at TEXT NOT NULL)')
  await run('CREATE TABLE IF NOT EXISTS cms_revoked_sessions (jti TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)')
  await run('CREATE TABLE IF NOT EXISTS cms_documents (id TEXT PRIMARY KEY, kind TEXT NOT NULL, draft TEXT, published TEXT, version INTEGER NOT NULL DEFAULT 1, workflow TEXT NOT NULL DEFAULT \'draft\', updated_by TEXT, updated_at TEXT, submitted_by TEXT, submitted_at TEXT, review_note TEXT)')

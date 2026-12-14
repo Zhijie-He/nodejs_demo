@@ -8,7 +8,7 @@ export async function readApiResponse(response, fallback = '请求失败') {
   }
   if (!data || typeof data !== 'object') throw invalid
   if (!response.ok) {
-    throw new Error(response.status >= 500 ? invalid.message : data.error || fallback)
+    throw Object.assign(new Error(response.status >= 500 ? invalid.message : data.error || fallback), {status:response.status})
   }
   return data
 }

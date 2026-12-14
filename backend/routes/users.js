@@ -39,7 +39,20 @@ router.post('/login',w(async(req,res)=>{
  await p.run('UPDATE users SET last_login_at=? WHERE id=?',[new Date().toISOString(),user.id]);await p.audit(user,'登录','账号')
  res.json({token,user:{id:user.id,username:user.username,role:user.role,activityIds:JSON.parse(user.activity_ids),mustChangePassword:Boolean(user.must_change_password)}})
 }))
-router.get('/me',auth,(req,res)=>res.json(req.user))
+router.get('/me',auth,w(async(req,res)=>{
+ const profile = await p.get('SELECT display_name FROM user_profiles WHERE user_id=?',[req.user.id])
+ res.json({...req.user,displayName:profile?.display_name || ''})
+}))
+router.patch('/me',auth,w(async(req,res)=>{
+ const name = req.body?.displayName
+ if(typeof name !== 'string' || Object.keys(req.body).length !== 1 ||
+    [...name.trim()].length > 40 || /[\x00-\x1f\x7f]/.test(name)) p.fail('显示名称最多 40 个字符')
+ await p.transaction(async()=>{
+  await p.run('INSERT INTO user_profiles(user_id,display_name) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET display_name=excluded.display_name',[req.user.id,name.trim()])
+  await p.audit(req.user,'更新个人资料','自己的账号')
+ })
+ res.json({displayName:name.trim()})
+}))
 router.post('/logout',auth,w(async(req,res)=>{await p.run('INSERT OR IGNORE INTO cms_revoked_sessions VALUES (?,?)',[req.session.jti,req.session.exp]);await p.run('DELETE FROM cms_revoked_sessions WHERE expires_at<?',[Math.floor(Date.now()/1000)]);res.json({ok:true})}))
 router.post('/password',auth,w(async(req,res)=>{password(req.body.password);const user=await p.get('SELECT * FROM users WHERE id=?',[req.user.id]);if(typeof req.body.currentPassword!=='string'||!await bcrypt.compare(req.body.currentPassword,user.password))p.fail('当前密码不正确');const hash=await bcrypt.hash(req.body.password,12);await p.transaction(async()=>{await p.run('UPDATE users SET password=?,must_change_password=0,session_version=session_version+1 WHERE id=?',[hash,user.id]);await p.audit(req.user,'修改密码','自己的账号')});res.json({ok:true,relogin:true})}))
 router.get('/',auth,owner,w(async(req,res)=>res.json((await p.all('SELECT id,username,role,status,activity_ids,created_at,last_login_at,must_change_password FROM users ORDER BY id')).map(u=>({...u,activityIds:JSON.parse(u.activity_ids)})))))

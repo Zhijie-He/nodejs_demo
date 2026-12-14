@@ -40,6 +40,12 @@ test('team system: migration, scoped access, publishing, session revocation and 
    const me=(await call('users/me','GET',null,token)).data
    assert.equal(me.role,'user')
    assert.deepEqual(me.activityIds,[])
+   assert.equal((await call('users/me','PATCH',{displayName:'A',role:'owner'},token)).status,400)
+   assert.equal((await call('users/me','PATCH',{displayName:' Alice '},token)).status,200)
+   const updated=(await call('users/me','GET',null,token)).data
+   assert.equal(updated.displayName,'Alice')
+   assert.equal(updated.role,'user')
+   assert.equal((await call('users/me')).data.displayName,'')
    for(const url of ['content/draft','studio/assets','users']) {
     assert.equal((await call(url,'GET',null,token)).status,403)
    }
