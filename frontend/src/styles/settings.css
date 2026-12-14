@@ -1,0 +1,66 @@
+body.portal-body:has(.preferences){background:#f5f7f6}
+.preferences{width:min(1040px,90%);margin:auto;padding:38px 0 80px;color:#192e29;font:15px/1.5 system-ui,sans-serif;--stroke:#e0e7e3;--muted:#61736c}
+.preferences :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;color:#33584d;font:500 14px/1.4 system-ui,sans-serif;text-decoration:none;padding:10px 0}
+.preferences :is(button,a):hover{color:#087551}
+.preferences :focus-visible{outline:3px solid #76ac98;outline-offset:3px}
+.preferences [hidden]{display:none}
+.preferences svg{width:18px;height:18px;flex:none}
+.preferences h1{font-size:32px;font-weight:650;line-height:1.3;letter-spacing:-.03em;margin:12px 0 28px}
+.preferences h2{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:620;margin:0;letter-spacing:-.02em}
+.preferences h2 svg{width:35px;height:35px;padding:8px;border-radius:11px;color:#196449;background:#e8f4ed}
+.pref-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;align-items:start}
+.pref-content{display:grid;gap:20px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.pref-grid :is(aside,section){background:white;border-radius:18px;border:1px solid var(--stroke);box-shadow:0 3px 10px #17372d04}
+.pref-grid aside{overflow:hidden;text-align:center}
+.pref-cover{height:116px;background:linear-gradient(0deg,#062e2944,transparent),url('/assets/west-lake-pavilion.jpg') center 52%/cover}
+.pref-avatar{width:80px;height:80px;margin:-40px auto 10px;border:4px solid white;background:#194e40;border-radius:50%;display:grid;place-items:center;color:white;font:500 30px system-ui;position:relative}
+#identity{display:block;font-size:22px;padding:0 16px;overflow-wrap:anywhere}
+.pref-role{display:inline-block;font-size:13px;border-radius:30px;background:#ecf4ef;color:#235e4b;padding:4px 13px;margin:8px auto 22px}
+.pref-links{margin:0 20px;border-top:1px solid var(--stroke);padding:10px 0;display:grid;justify-items:stretch}
+.preferences #logout{color:#944239}
+.preferences #logout:hover{background:#fff4f0;border-radius:9px}
+.pref-content section{padding:24px 30px 4px}
+.pref-content h2{padding-bottom:15px}
+.pref-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 0;border-top:1px solid #eaf0ec}
+.pref-row>div{min-width:0;overflow-wrap:anywhere}
+.pref-row strong,.pref-row span,.preferences small{display:block}
+.pref-row span,.preferences small{font-size:13px;color:var(--muted)}
+.pref-row strong{font-size:16px;font-weight:550}
+.pref-row span+strong,.pref-row strong+small{margin-top:5px}
+.preferences .pref-outline,.preferences .cancel,.preferences .submit{padding:10px 17px;min-height:42px;border-radius:10px;border:1px solid #cedbd5;flex:none}
+.preferences :is(.pref-outline,.cancel):hover{background:#f0f6f3}
+.preferences .submit,.preferences .submit:hover{background:#175540;color:white;border-color:transparent}
+.preferences .submit:disabled{opacity:.45;cursor:default}
+.preferences form label{display:block;margin-bottom:7px;font-size:14px;font-weight:550}
+.preferences input{padding:11px 13px;border:1px solid #bfcec8;border-radius:9px;color:inherit;width:100%;min-width:0;background:white;font-size:16px}
+.preferences form small{margin-top:7px}
+.preferences #edit-profile{padding:20px 0;border-top:1px solid var(--stroke)}
+.pref-buttons{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.preferences p{font-size:14px;color:#176c49;margin:0 0 16px}
+.preferences p:empty{display:none}
+.preferences [role=alert]{color:#a33d32;margin-top:12px}
+.preferences dialog{border:none;border-radius:18px;width:min(440px,94%);max-height:92svh;padding:28px;color:inherit;box-shadow:0 20px 60px #0b29252e}
+.preferences dialog::backdrop{background:#071d1980;backdrop-filter:blur(4px)}
+.preferences dialog label{margin-top:16px}
+.preferences .secret{position:relative}
+.preferences .secret button{position:absolute;right:14px;top:0;bottom:0}
+.preferences .secret input{padding-right:70px}
+@media(max-width:800px){
+ .preferences{padding:16px 0 44px}
+ .preferences h1{font-size:26px;margin:5px 0 18px}
+ .pref-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .pref-grid aside{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;text-align:left;padding:16px}
+ .pref-cover{display:none}
+ .pref-avatar{grid-row:1/3;width:48px;height:48px;margin:0;border:0;font-size:20px}
+ #identity{padding:0;font-size:18px}
+ .pref-role{grid-column:2;margin:0;background:none;padding:0}
+ .pref-links{grid-column:3;grid-row:1/3;padding:0;border:0;margin:0}
+ .pref-links :is(a,button){font-size:13px;padding:6px 0}
+ .pref-content{gap:16px}
+ .pref-content section{padding:18px 18px 2px}
+ .pref-content h2{font-size:17px;padding-bottom:12px}
+ .pref-row{padding:17px 0;gap:12px}
+ .pref-row>small{max-width:48%;text-align:right}
+ .preferences .pref-outline{padding:9px 12px;font-size:13px;max-width:45%}
+ .preferences dialog{padding:20px}
+}

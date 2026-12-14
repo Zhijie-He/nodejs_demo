@@ -50,6 +50,10 @@ export function panel(title,content){
     localStorage.setItem('trip-language',text('en','zh'))
     location.reload()
   }
+  wireSecrets(form)
+  return form
+}
+export function wireSecrets(form){
   for(const button of form.querySelectorAll('.secret button')){
     button.onclick=()=>{
       const input=button.previousElementSibling
@@ -59,7 +63,6 @@ export function panel(title,content){
       button.setAttribute('aria-pressed',String(visible))
     }
   }
-  return form
 }
 export function bind(form,action){
   form.onsubmit=async e=>{
@@ -102,34 +105,4 @@ export async function renderRegistration(){
 }
 export function renderAccountError(){
   panel(text('暂时无法加载账号','Account unavailable'),`<button type="button" class="submit">${text('重新加载','Reload')}</button>`).querySelector('button.submit').onclick=()=>location.reload()
-}
-export function renderAccount(user){
-  const form=panel(text('账号设置','Account settings'),`
-    <p id="account-name"></p>
-    <label>${text('显示名称','Display name')}<input name="displayName" maxlength="40" autocomplete="nickname"></label>
-    <button class="submit">${text('保存资料','Save profile')}</button>
-    <p role="status"></p>
-    <div class="actions">
-    <a href="#account">${text('个人首页','My journeys')} ↗</a>
-    ${user.role!=='user'?`<a href="#manage">${text('管理后台','Studio')} ↗</a>`:''}
-    <button type="button" id="change">${text('修改密码','Change password')}</button>
-    <button type="button" id="logout">${text('退出登录','Sign out')}</button></div>`)
-  form.querySelector('#account-name').textContent=text('用户名 · ','Username · ')+user.username
-  form.elements.displayName.value=user.displayName||''
-  bind(form,async ({displayName})=>{
-    const saved=await request('users/me','PATCH',{displayName})
-    form.elements.displayName.value=saved.displayName
-    form.querySelector('[role=status]').textContent=text('已保存','Saved')
-  })
-  form.elements.displayName.oninput=()=>form.querySelector('[role=status]').textContent=''
-  form.querySelector('#change').onclick=async()=>{
-    const {renderPasswordChange}=await import('./loginPage.js')
-    if(form.isConnected)renderPasswordChange(false)
-  }
-  form.querySelector('#logout').onclick=async()=>{
-    try{await request('users/logout','POST',{})}
-    catch{window.alert(text('服务器未确认退出，将清除本机登录。','Only the local session could be cleared.'))}
-    clearSession()
-    location.replace('#home')
-  }
 }

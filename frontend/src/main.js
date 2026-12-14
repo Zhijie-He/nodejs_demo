@@ -1,5 +1,5 @@
 import { memberPage } from './pages/management/destination.mjs'
-import { renderRegistration, renderAccount, clearSession, renderAccountError } from './pages/management/account.js'
+import { renderRegistration, clearSession, renderAccountError } from './pages/management/account.js'
 import { renderLoginPage, renderPasswordChange } from '@/pages/management/loginPage.js'
 import { getCurrentUser } from '@/api/usersApi.js'
 import { renderPortalPage } from '@/pages/public/portalPage.js'
@@ -21,7 +21,11 @@ async function startApp() {
     if (user.mustChangePassword) return renderPasswordChange()
     const destination = memberPage(route,user.role)
     if (destination !== route) return location.replace('#' + destination)
-    if (destination === 'settings') return renderAccount(user)
+    if (destination === 'settings') {
+      const { renderSettings } = await import('./pages/management/settings.js')
+      if (current()) renderSettings(user)
+      return
+    }
     if (destination === 'account') {
       const { renderMemberHome } = await import('./pages/public/memberHome.js')
       if (current()) return await renderMemberHome(user)
