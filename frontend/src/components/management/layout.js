@@ -19,6 +19,7 @@ export function createAppHeader(currentUser, activePage = 'events') {
       <div class="header-inner">
         ${createBrand()}
         <nav class="main-nav" aria-label="主要导航">
+          ${currentUser.role === 'admin' ? '<a class="nav-link" href="#content">网站内容</a>' : ''}
           <button class="nav-link ${activePage === 'events' ? 'is-active' : ''}" id="events-nav-btn" type="button">活动</button>
           ${currentUser.role === 'admin'
             ? `<button class="nav-link ${activePage === 'users' ? 'is-active' : ''}" id="users-btn" type="button">用户</button>`

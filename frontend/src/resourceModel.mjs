@@ -1,0 +1,6 @@
+import {migrateContent} from './contentModel.mjs'
+import {copyCatalog} from './copyCatalog.mjs'
+export function splitContent(input){const c=migrateContent(input),docs={};for(const a of c.activities)docs['activity:'+a.id]={kind:'activity',value:a};for(const id of ['home','travel','incubation','about','shared','legacy'])docs['page:'+id]={kind:'page',value:[]};for(const row of c.copy){const locations=copyCatalog[row.key]||[],page=locations.length>1?'shared':locations[0]?.page||'legacy';docs['page:'+page].value.push(row)}docs.organisations={kind:'organisations',value:c.organisationLibrary};docs.settings={kind:'settings',value:c.settings};return docs}
+export const equalContent=(a,b)=>JSON.stringify(sort(a))===JSON.stringify(sort(b))
+function sort(x){if(Array.isArray(x))return x.map(sort);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,sort(x[k])]));return x}
+export function draftUpdates(before,after,resources){const a=splitContent(before),b=splitContent(after);return [...new Set([...Object.keys(a),...Object.keys(b)])].filter(id=>!equalContent(a[id]?.value??null,b[id]?.value??null)).map(id=>({id,version:resources.find(r=>r.id===id)?.version||0,value:b[id]?.value??null}))}

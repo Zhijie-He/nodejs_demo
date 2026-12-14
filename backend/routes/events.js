@@ -1,11 +1,12 @@
 const express = require('express')
 const db = require('../database/db')
 const auth = require('../middleware/auth')
+const admin = require('../middleware/admin')
 
 const router = express.Router()
 
 function canManageEvent(user, event) {
-  return user.role === 'admin' || event.user_id === user.id
+  return ['owner','admin'].includes(user.role)
 }
 
 function isValidDate(date) {
@@ -77,7 +78,7 @@ router.get('/:id', (req, res) => {
 })
 
 // add a new event
-router.post('/', auth, (req, res) => {
+router.post('/', auth, admin, (req, res) => {
   const title = req.body.title?.trim()
   const city = req.body.city?.trim()
   const date = req.body.date
@@ -117,7 +118,7 @@ router.post('/', auth, (req, res) => {
 })
 
 // update an event by id 
-router.put('/:id', auth, (req, res) => {
+router.put('/:id', auth, admin, (req, res) => {
   const id = Number(req.params.id)
   const title = req.body.title?.trim()
   const city = req.body.city?.trim()
@@ -181,7 +182,7 @@ router.put('/:id', auth, (req, res) => {
 })
 
 // delete an event by id
-router.delete('/:id', auth, (req, res) => {
+router.delete('/:id', auth, admin, (req, res) => {
   const id = Number(req.params.id)
 
   db.get(

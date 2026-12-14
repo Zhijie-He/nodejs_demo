@@ -18,3 +18,5 @@ npm-debug.log*
 
 # macOS
 .DS_Store
+# CMS uploads live outside the frontend deployment directory
+backend/storage/

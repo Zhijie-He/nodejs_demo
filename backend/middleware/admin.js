@@ -1,11 +1,1 @@
-function admin(req, res, next) {
-  if (req.user.role !== 'admin') {
-    return res.status(403).json({
-      error: 'Admin only'
-    })
-  }
-
-  next()
-}
-
-module.exports = admin
+module.exports=(req,res,next)=>['owner','admin'].includes(req.user.role)?next():res.status(403).json({error:'此操作需要管理员权限'})

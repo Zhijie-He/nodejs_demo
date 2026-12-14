@@ -1,0 +1,694 @@
+{
+  "settings": {
+    "email": "contact@eucottage.com"
+  },
+  "journey2027": {
+    "title": "China Tech & Culture Journey 2027",
+    "subtitle": "Shanghai & Hangzhou",
+    "dates": "27 March – 4 April 2027",
+    "days": [
+      {
+        "day": 1,
+        "date": "27 Mar · Sat",
+        "theme": "Arrival & Welcome",
+        "zh": "抵达与欢迎",
+        "location": "Shanghai",
+        "city": "上海",
+        "type": "culture",
+        "programme": "Arrive in Shanghai, check in and rest. Meet the group over a relaxed welcome dinner. No formal visits are scheduled.",
+        "cn": "抵达上海，入住休息；轻松欢迎晚餐认识同行伙伴，不安排正式参访。"
+      },
+      {
+        "day": 2,
+        "date": "28 Mar · Sun",
+        "theme": "Shanghai City Life",
+        "zh": "上海城市生活",
+        "location": "Shanghai",
+        "city": "上海",
+        "type": "culture",
+        "programme": "Discover the Bund and the city on a relaxed guided walk. Enjoy the afternoon independently. An optional evening skyline experience can be arranged separately.",
+        "cn": "外滩与城市漫步；下午自由探索，晚间可自选夜景体验，费用另计。"
+      },
+      {
+        "day": 3,
+        "date": "29 Mar · Mon",
+        "theme": "Heritage & Everyday Culture",
+        "zh": "历史街区与日常文化",
+        "location": "Shanghai",
+        "city": "上海",
+        "type": "culture",
+        "programme": "Explore Yu Garden and the old town or a historic neighbourhood. Discover contemporary Chinese consumer culture, cafés and everyday city life, with time to wander.",
+        "cn": "探索豫园与老城厢，或历史街区；结合中国新消费、咖啡与生活方式观察，保留自由漫步时间。"
+      },
+      {
+        "day": 4,
+        "date": "30 Mar · Tue",
+        "theme": "Shanghai to Hangzhou",
+        "zh": "从上海到杭州",
+        "location": "Shanghai → Hangzhou",
+        "city": "上海 → 杭州",
+        "type": "culture",
+        "programme": "Transfer to Hangzhou after breakfast, check in and settle into the second hotel. Take a gentle afternoon walk by West Lake. Transfer mode and times are to be confirmed.",
+        "cn": "早餐后转场杭州，入住第二家酒店；下午轻松游览西湖。交通方式及时间待确认。"
+      },
+      {
+        "day": 5,
+        "date": "31 Mar · Wed",
+        "theme": "Robotics & Free Exploration",
+        "zh": "机器人与自由探索",
+        "location": "Hangzhou",
+        "city": "杭州",
+        "type": "technology",
+        "programme": "A proposed morning visit to Unitree Robotics, exploring robotics products and applications. Keep the afternoon free to discover Hangzhou or rest. Host confirmation is pending.",
+        "cn": "上午拟访宇树科技，了解机器人产品与应用；下午自由探索杭州或休息。接待待确认。"
+      },
+      {
+        "day": 6,
+        "date": "1 Apr · Thu",
+        "theme": "Longjing Tea & Village Life",
+        "zh": "龙井茶文化与村落漫步",
+        "location": "Hangzhou",
+        "city": "杭州",
+        "type": "culture",
+        "programme": "Spend a relaxed day experiencing Longjing tea culture and walking through a tea-growing village. Allow time for conversation and rest. Venue and seasonal activities are to be confirmed.",
+        "cn": "体验龙井茶文化与茶村漫步，保留交流与休息时间。具体场地及季节性活动待确认。"
+      },
+      {
+        "day": 7,
+        "date": "2 Apr · Fri",
+        "theme": "Robotics & Bionic Technology",
+        "zh": "机器人与仿生技术",
+        "location": "Hangzhou",
+        "city": "杭州",
+        "type": "technology",
+        "programme": "A proposed morning visit to Westlake Robotics, followed by lunch and a proposed afternoon visit to BrainCo to explore bionic hands and human–machine interaction. Allow time for transfers and a break between visits. The evening is free. Both hosts and visit times are to be confirmed.",
+        "cn": "上午拟访西湖机器人；午餐后，下午拟访强脑科技，了解仿生手与人机交互。两场之间预留交通和休息时间，晚上自由安排。两家接待及具体时间均待确认。"
+      },
+      {
+        "day": 8,
+        "date": "3 Apr · Sat",
+        "theme": "China–Europe Innovation Salon",
+        "zh": "中欧创新沙龙",
+        "location": "Hangzhou",
+        "city": "杭州",
+        "type": "innovation",
+        "programme": "A relaxed half-day morning salon with a few short project introductions, small-group discussions and open networking. No mandatory pitch or written submission. Enjoy a free afternoon and a farewell dinner. Guests are to be confirmed.",
+        "cn": "上午半天轻量创新沙龙：少量项目介绍、小组讨论与自由交流，无需全员路演或提交方案；下午自由活动，晚间告别晚餐。嘉宾待确认。"
+      },
+      {
+        "day": 9,
+        "date": "4 Apr · Sun",
+        "theme": "Departure",
+        "zh": "返程",
+        "location": "Hangzhou / departure point TBC",
+        "city": "杭州 / 离团地点待定",
+        "type": "culture",
+        "programme": "Breakfast and check-out, followed by agreed group transfers. The departure airport or railway station and transfer windows will be confirmed around participants’ flights. A return to Shanghai is not assumed.",
+        "cn": "早餐、退房，按约定批次送站或送机。离团机场或车站及接送窗口结合航班确认，不默认当天返回上海赶飞机。"
+      }
+    ],
+    "included": "Eight hotel nights with breakfast: three nights in Shanghai and five in Hangzhou; scheduled group meals, including welcome and farewell dinners; the Shanghai–Hangzhou group transfer, scheduled local group transport and agreed arrival/departure transfers; three proposed company visits, a half-day innovation salon and scheduled cultural activities; bilingual coordination and Chinese–English interpretation.",
+    "excluded": "International flights; visas; personal travel and medical insurance; meals during free time; personal spending; optional activities including optional evening experiences; extra hotel nights; transfers outside the agreed group windows.",
+    "conditions": "Dates, hosts, guests, venues, transfer arrangements and prices are provisional. Final arrangements depend on host availability, supplier quotations and participants’ holidays and flights. This is a discussion itinerary, not a confirmed booking offer. Visits do not imply partnerships or endorsement."
+  },
+  "organisations": [
+    {
+      "logo": "assets/logos/nordic-sustainable.png",
+      "zh": "Nordic Sustainable",
+      "en": "Nordic Sustainable",
+      "roleZh": "活动参与组织",
+      "roleEn": "Participating organisation",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/eit-digital-alumni.png",
+      "zh": "EIT Digital Alumni",
+      "en": "EIT Digital Alumni",
+      "roleZh": "活动参与组织",
+      "roleEn": "Participating organisation",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/eit-cssa.png",
+      "zh": "EIT CSSA",
+      "en": "EIT CSSA",
+      "roleZh": "活动参与组织",
+      "roleEn": "Participating organisation",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/eu-cottage.png",
+      "zh": "EU Cottage",
+      "en": "EU Cottage",
+      "roleZh": "活动参与组织",
+      "roleEn": "Participating organisation",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/jiangning-development-zone.png",
+      "zh": "江宁开发区",
+      "en": "Jiangning Development Zone",
+      "roleZh": "活动参与组织",
+      "roleEn": "Participating organisation",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/wicresoft.png",
+      "zh": "微创软件",
+      "en": "Wicresoft",
+      "roleZh": "企业参访",
+      "roleEn": "Company visit",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/jaka.png",
+      "zh": "节卡机器人",
+      "en": "JAKA Robotics",
+      "roleZh": "企业参访",
+      "roleEn": "Company visit",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/estun.svg",
+      "zh": "埃斯顿",
+      "en": "ESTUN",
+      "roleZh": "企业参访",
+      "roleEn": "Company visit",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/seu.png",
+      "zh": "东南大学",
+      "en": "Southeast University",
+      "roleZh": "创业项目共创工作坊",
+      "roleEn": "Startup co-creation workshop",
+      "year": 2026
+    },
+    {
+      "logo": "assets/logos/topxgun.png",
+      "zh": "TopXGun",
+      "en": "TopXGun",
+      "roleZh": "企业参访",
+      "roleEn": "Company visit",
+      "year": 2026
+    }
+  ],
+  "feedback": [
+    {
+      "name": "Frederick",
+      "year": 2026,
+      "text": "It was super nice. My perception of China changed a lot, and I got motivated to learn more about Chinese culture and innovation. I am learning Chinese now 🙌 I did the HSK-1 exam last week, and I hope that I can travel again next year. Thanks for organizing this event!",
+      "approved": true
+    }
+  ],
+  "copy": [
+    {
+      "key": "行程咨询与活动合作",
+      "zh": "行程咨询与活动合作",
+      "en": "Trip enquiries & collaboration"
+    },
+    {
+      "key": "科技 · 创业 · 文化",
+      "zh": "科技 · 创业 · 文化",
+      "en": "Technology · Entrepreneurship · Culture"
+    },
+    {
+      "key": "机器人与仿生技术",
+      "zh": "机器人与仿生技术",
+      "en": "Technology you can see. Ideas you can explore."
+    },
+    {
+      "key": "拟访宇树科技、西湖机器人和强脑科技，了解机器人产品、运动控制与仿生技术。三家接待均待确认。",
+      "zh": "拟访宇树科技、西湖机器人和强脑科技，了解机器人产品、运动控制与仿生技术。三家接待均待确认。",
+      "en": "Proposed visits to Unitree, Westlake Robotics and BrainCo explore robotics products, motion control and bionic technology. All three visits are subject to host confirmation."
+    },
+    {
+      "key": "探索产品与演示",
+      "zh": "探索产品与演示",
+      "en": "Explore products & demos"
+    },
+    {
+      "key": "2027 拟访 · 待确认",
+      "zh": "2027 拟访 · 待确认",
+      "en": "2027 PROPOSED VISIT · UNCONFIRMED"
+    },
+    {
+      "key": "节卡机器人协作机械臂应用",
+      "zh": "节卡机器人协作机械臂应用",
+      "en": "JAKA collaborative robot application"
+    },
+    {
+      "key": "2026：机器人与工业自动化",
+      "zh": "2026：机器人与工业自动化",
+      "en": "Where robotics meets real work."
+    },
+    {
+      "key": "2026行程连接上海节卡机器人与南京埃斯顿，围绕协作机器人、工业自动化与产业创新展开探索。",
+      "zh": "2026行程连接上海节卡机器人与南京埃斯顿，围绕协作机器人、工业自动化与产业创新展开探索。",
+      "en": "The 2026 programme connected JAKA Robotics in Shanghai and ESTUN in Nanjing, exploring collaborative robots, industrial automation and innovation."
+    },
+    {
+      "key": "和来自欧洲的朋友一起，到中国看机器人、逛街区、体验茶文化。参访之外，也留些时间聊天、吃饭，按自己的节奏走走。",
+      "zh": "和来自欧洲的朋友一起，到中国看机器人、逛街区、体验茶文化。参访之外，也留些时间聊天、吃饭，按自己的节奏走走。",
+      "en": "From robotics in action to neighbourhood walks and tea-village life. Discover Chinese innovation alongside the places, traditions and people that give it context."
+    },
+    {
+      "key": "2027 上海与杭州 · 筹备中 · 日期与价格待定",
+      "zh": "2027 上海与杭州 · 筹备中 · 日期与价格待定",
+      "en": "2027 Shanghai & Hangzhou · In planning · Dates & price TBC"
+    },
+    {
+      "key": "宇树人形机器人产品演示",
+      "zh": "宇树人形机器人产品演示",
+      "en": "Unitree humanoid robot demonstration"
+    },
+    {
+      "key": "科技 · 走进真实应用",
+      "zh": "科技 · 走进真实应用",
+      "en": "TECHNOLOGY / SEE IT IN ACTION"
+    },
+    {
+      "key": "杭州茶园采茶",
+      "zh": "杭州茶园采茶",
+      "en": "Tea harvesting in Hangzhou"
+    },
+    {
+      "key": "文化 · 体验当地生活",
+      "zh": "文化 · 体验当地生活",
+      "en": "CULTURE / EXPERIENCE EVERYDAY LIFE"
+    },
+    {
+      "key": "文化 × 科技 × 中欧交流",
+      "zh": "文化 × 科技 × 中欧交流",
+      "en": "CULTURE × TECHNOLOGY × EXCHANGE"
+    },
+    {
+      "key": "企业参访 · 城市体验 · 同行交流",
+      "zh": "企业参访 · 城市体验 · 同行交流",
+      "en": "Company visits · Local experiences · Shared perspectives"
+    },
+    {
+      "key": "企业参访和文化体验穿插安排。既能和技术团队聊产品，也能逛当地街区，了解日常生活。",
+      "zh": "企业参访和文化体验穿插安排。既能和技术团队聊产品，也能逛当地街区，了解日常生活。",
+      "en": "Technology and culture belong in the same conversation. We connect them through discovery, shared experiences and discussion."
+    },
+    {
+      "key": "2027上海与杭州正在筹备；2026上海与南京已结束，可查看完整回顾。",
+      "zh": "2027上海与杭州正在筹备；2026上海与南京已结束，可查看完整回顾。",
+      "en": "Shanghai & Hangzhou 2027 is in planning. Shanghai & Nanjing 2026 has concluded; explore its programme recap."
+    },
+    {
+      "key": "杭州西湖亭桥",
+      "zh": "杭州西湖亭桥",
+      "en": "A pavilion and bridge at West Lake"
+    },
+    {
+      "key": "第1—3天 · 上海",
+      "zh": "第1—3天 · 上海",
+      "en": "Days 1–3 · Shanghai"
+    },
+    {
+      "key": "外滩、豫园与历史街区，探索城市文化与日常生活。",
+      "zh": "外滩、豫园与历史街区，探索城市文化与日常生活。",
+      "en": "The Bund, Yu Garden and historic streets: city culture and everyday life."
+    },
+    {
+      "key": "第4—7天 · 杭州",
+      "zh": "第4—7天 · 杭州",
+      "en": "Days 4–7 · Hangzhou"
+    },
+    {
+      "key": "西湖与茶村体验，穿插宇树、西湖机器人和强脑科技三场拟定参访。",
+      "zh": "西湖与茶村体验，穿插宇树、西湖机器人和强脑科技三场拟定参访。",
+      "en": "West Lake and tea villages, interspersed with proposed visits to Unitree, Westlake Robotics and BrainCo."
+    },
+    {
+      "key": "第8—9天 · 交流与告别",
+      "zh": "第8—9天 · 交流与告别",
+      "en": "Days 8–9 · Exchange & farewell"
+    },
+    {
+      "key": "半天中欧创新沙龙、自由探索与告别晚餐。",
+      "zh": "半天中欧创新沙龙、自由探索与告别晚餐。",
+      "en": "A half-day China–Europe salon, free exploration and a farewell dinner."
+    },
+    {
+      "key": "面向欧洲高校、校友与科技社群中的创业者、研究人员、科技从业者，也欢迎对中国文化与创新感兴趣的人。",
+      "zh": "面向欧洲高校、校友与科技社群中的创业者、研究人员、科技从业者，也欢迎对中国文化与创新感兴趣的人。",
+      "en": "For founders, researchers and professionals in European university, alumni and technology communities — and anyone curious about Chinese culture and innovation."
+    },
+    {
+      "key": "英文，配中英口译",
+      "zh": "英文，配中英口译",
+      "en": "English, with Chinese–English interpretation"
+    },
+    {
+      "key": "2027计划规模",
+      "zh": "2027计划规模",
+      "en": "2027 group plan"
+    },
+    {
+      "key": "约30人 · 9天8晚",
+      "zh": "约30人 · 9天8晚",
+      "en": "Around 30 people · 9 days, 8 nights"
+    },
+    {
+      "key": "无需编程基础；分享、讨论和倾听都欢迎。",
+      "zh": "无需编程基础；分享、讨论和倾听都欢迎。",
+      "en": "No coding background required. Share, discuss or listen."
+    },
+    {
+      "key": "出发前，你可能想知道",
+      "zh": "出发前，你可能想知道",
+      "en": "A few things to know"
+    },
+    {
+      "key": "我们的科技与文化之旅",
+      "zh": "我们的科技与文化之旅",
+      "en": "Our technology & culture journeys"
+    },
+    {
+      "key": "每年一条路线，把企业交流与当地文化放在同一段旅程中。请选择年份查看详细活动。",
+      "zh": "每年一条路线，把企业交流与当地文化放在同一段旅程中。请选择年份查看详细活动。",
+      "en": "A different route each year, combining company conversations and local culture in one journey. Choose an edition for its full programme."
+    },
+    {
+      "key": "中欧创新沙龙：机器人如何走进真实生活？",
+      "zh": "中欧创新沙龙：机器人如何走进真实生活？",
+      "en": "China–Europe Innovation Salon: robotics in everyday life"
+    },
+    {
+      "key": "拟定主题。把城市体验与企业参访中的观察带进讨论：用户需要什么、技术能做什么、中欧团队可以怎样协作。",
+      "zh": "拟定主题。把城市体验与企业参访中的观察带进讨论：用户需要什么、技术能做什么、中欧团队可以怎样协作。",
+      "en": "Proposed theme. Bring observations from city life and company visits into a discussion of user needs, technical possibilities and collaboration between European and Chinese teams."
+    },
+    {
+      "key": "约3小时 · 上午",
+      "zh": "约3小时 · 上午",
+      "en": "Around 3 hours · Morning"
+    },
+    {
+      "key": "英文 + 中英口译",
+      "zh": "英文 + 中英口译",
+      "en": "English + interpretation"
+    },
+    {
+      "key": "嘉宾与场地待确认",
+      "zh": "嘉宾与场地待确认",
+      "en": "Guests & venue TBC"
+    },
+    {
+      "key": "拟定交流安排",
+      "zh": "拟定交流安排",
+      "en": "Proposed session format"
+    },
+    {
+      "key": "可分享、讨论或倾听；无需编程基础，也不要求全员路演或提交方案。不承诺融资或订单。",
+      "zh": "可分享、讨论或倾听；无需编程基础，也不要求全员路演或提交方案。不承诺融资或订单。",
+      "en": "Join as a speaker, discussant or listener. No coding background, mandatory pitch or written submission. No funding or orders are promised."
+    },
+    {
+      "key": "参访之后，我们聊什么？",
+      "zh": "参访之后，我们聊什么？",
+      "en": "From first-hand discovery to shared discussion"
+    },
+    {
+      "key": "这是2027上海与杭州旅程中的交流环节，核心主题是机器人在真实生活中的应用。先体验城市、走进企业，再在第8天汇总问题，与中欧同行交流。",
+      "zh": "这是2027上海与杭州旅程中的交流环节，核心主题是机器人在真实生活中的应用。先体验城市、走进企业，再在第8天汇总问题，与中欧同行交流。",
+      "en": "This is the exchange element of the 2027 Shanghai–Hangzhou journey, focused on robotics in everyday life. Explore the cities, visit companies, then bring your questions to fellow European and Chinese participants on Day 8."
+    },
+    {
+      "key": "谁可以参与，能带走什么？",
+      "zh": "谁可以参与，能带走什么？",
+      "en": "Who can join, and what comes next?"
+    },
+    {
+      "key": "团员中的创业者、研究人员、科技从业者及感兴趣的同行者；计划邀请当地技术与产业代表，名单待确认。",
+      "zh": "团员中的创业者、研究人员、科技从业者及感兴趣的同行者；计划邀请当地技术与产业代表，名单待确认。",
+      "en": "Founders, researchers, technology professionals and curious fellow travellers. Local technical and industry guests may be invited; the guest list is unconfirmed."
+    },
+    {
+      "key": "更具体的应用问题、新认识的同行，以及双方自愿约定的后续交流。不安排强制路演或成果考核。",
+      "zh": "更具体的应用问题、新认识的同行，以及双方自愿约定的后续交流。不安排强制路演或成果考核。",
+      "en": "Clearer application questions, new contacts and mutually agreed follow-up conversations. There is no mandatory pitch or assessed deliverable."
+    },
+    {
+      "key": "关于 China Tech Trip",
+      "zh": "关于 China Tech Trip",
+      "en": "Connecting communities through shared journeys"
+    },
+    {
+      "key": "China Tech Trip 是一个持续开展的中欧科技与文化交流项目，在 EU Cottage 网站呈现各年旅程。我们围绕企业参访、城市体验与同行交流组织内容，让参与者从不同角度认识中国。",
+      "zh": "China Tech Trip 是一个持续开展的中欧科技与文化交流项目，在 EU Cottage 网站呈现各年旅程。我们围绕企业参访、城市体验与同行交流组织内容，让参与者从不同角度认识中国。",
+      "en": "China Tech Trip is a continuing programme of technology and cultural exchange between Europe and China, with each edition presented on EU Cottage. Company visits, city experiences and peer conversations offer different ways to understand China."
+    },
+    {
+      "key": "把科技探索与文化旅行结合起来：走进企业与创新社区，也为城市生活、讨论和休息留出时间。",
+      "zh": "把科技探索与文化旅行结合起来：走进企业与创新社区，也为城市生活、讨论和休息留出时间。",
+      "en": "Combine technology discovery and cultural travel, visiting companies and innovation communities while making time for city life, discussion and rest."
+    },
+    {
+      "key": "欧洲高校与校友社群中的创业者、研究人员、科技从业者，以及对中国创新和文化感兴趣的人。不以技术背景作为参与交流的门槛。",
+      "zh": "欧洲高校与校友社群中的创业者、研究人员、科技从业者，以及对中国创新和文化感兴趣的人。不以技术背景作为参与交流的门槛。",
+      "en": "Entrepreneurs, researchers and technology professionals in European university and alumni communities, and people interested in Chinese innovation and culture. A technical background is not required for discussion."
+    },
+    {
+      "key": "通过企业交流、共同体验与小组讨论建立连接。2027计划约30人，以英文为主要交流语言，配中英口译；具体安排见当年行程。",
+      "zh": "通过企业交流、共同体验与小组讨论建立连接。2027计划约30人，以英文为主要交流语言，配中英口译；具体安排见当年行程。",
+      "en": "Through company conversations, shared experiences and small-group discussions. The 2027 plan is for around 30 people, working mainly in English with Chinese–English interpretation. See each edition for its arrangements."
+    },
+    {
+      "key": "上海与杭州 · 筹备中",
+      "zh": "上海与杭州 · 筹备中",
+      "en": "Shanghai & Hangzhou · In planning"
+    },
+    {
+      "key": "在上次经验基础上放慢节奏，以城市文化、三场机器人与仿生技术参访和半天沙龙串起新旅程。",
+      "zh": "在上次经验基础上放慢节奏，以城市文化、三场机器人与仿生技术参访和半天沙龙串起新旅程。",
+      "en": "A more relaxed pace, connecting city culture, three robotics and bionics visits and a half-day salon."
+    },
+    {
+      "key": "上海与南京 · 已结束",
+      "zh": "上海与南京 · 已结束",
+      "en": "Shanghai & Nanjing · Completed"
+    },
+    {
+      "key": "企业参访、中欧创新交流、高校共创与文化体验。",
+      "zh": "企业参访、中欧创新交流、高校共创与文化体验。",
+      "en": "Company visits, China–Europe exchange, university co-creation and cultural experiences."
+    },
+    {
+      "key": "2026 · 活动已结束",
+      "zh": "2026 · 活动已结束",
+      "en": "2026 · COMPLETED"
+    },
+    {
+      "key": "上海与南京：科技、创新与文化",
+      "zh": "上海与南京：科技、创新与文化",
+      "en": "Shanghai & Nanjing: technology, innovation & culture"
+    },
+    {
+      "key": "这段旅程已于2026年4月6日结束。九天的安排包括：从上海企业参访，到南京创新交流与高校共创，文化体验贯穿沿途。",
+      "zh": "这段旅程已于2026年4月6日结束。九天的安排包括：从上海企业参访，到南京创新交流与高校共创，文化体验贯穿沿途。",
+      "en": "This journey ended on 6 April 2026. The nine-day programme combined company visits in Shanghai, innovation exchange and university co-creation in Nanjing, with culture throughout."
+    },
+    {
+      "key": "九天活动回顾",
+      "zh": "九天活动回顾",
+      "en": "The nine-day programme"
+    },
+    {
+      "key": "旅程中的城市风景。",
+      "zh": "旅程中的城市风景。",
+      "en": "City views from the route."
+    },
+    {
+      "key": "2027 · 筹备中 · 全部安排暂定",
+      "zh": "2027 · 筹备中 · 全部安排暂定",
+      "en": "2027 · IN PLANNING · PROVISIONAL"
+    },
+    {
+      "key": "上海与杭州：科技与文化之旅",
+      "zh": "上海与杭州：科技与文化之旅",
+      "en": "Shanghai & Hangzhou: a technology & culture journey"
+    },
+    {
+      "key": "暂定2027年3月27日—4月4日",
+      "zh": "暂定2027年3月27日—4月4日",
+      "en": "Proposed 27 March–4 April 2027"
+    },
+    {
+      "key": "先从上海的城市生活认识中国，再到杭州交错体验西湖、茶村与机器人企业，最后以一场中欧创新沙龙连接沿途的观察与想法。",
+      "zh": "先从上海的城市生活认识中国，再到杭州交错体验西湖、茶村与机器人企业，最后以一场中欧创新沙龙连接沿途的观察与想法。",
+      "en": "Start with everyday life in Shanghai, then weave West Lake, tea villages and robotics visits into your time in Hangzhou. A China–Europe innovation salon brings the journey’s observations and ideas together."
+    },
+    {
+      "key": "九天行程一览",
+      "zh": "九天行程一览",
+      "en": "The nine-day itinerary"
+    },
+    {
+      "key": "三场拟定企业参访与文化活动穿插进行；日期、接待与场地均待确认。",
+      "zh": "三场拟定企业参访与文化活动穿插进行；日期、接待与场地均待确认。",
+      "en": "Three proposed company visits are woven into cultural activities. Dates, hosts and venues are unconfirmed."
+    },
+    {
+      "key": "EU Cottage · 中欧科技与创新之旅",
+      "zh": "EU Cottage · 中欧科技与创新之旅",
+      "en": "EU Cottage · China Tech Trip"
+    },
+    {
+      "key": "上海到杭州，九天怎么安排",
+      "zh": "上海到杭州，九天怎么安排",
+      "en": "From city life to technology and conversation"
+    },
+    {
+      "key": "上海3晚 → 杭州5晚。文化体验与参访交错安排，不赶场，多数下午和晚间留有自由时间。",
+      "zh": "上海3晚 → 杭州5晚。文化体验与参访交错安排，不赶场，多数下午和晚间留有自由时间。",
+      "en": "Three nights in Shanghai, five in Hangzhou. Culture and company visits alternate, with room for independent discovery and rest."
+    },
+    {
+      "key": "住宿、费用与交通",
+      "zh": "住宿、费用与交通",
+      "en": "Stay, price & transport"
+    },
+    {
+      "key": "价格待定 · 不含国际机票",
+      "zh": "价格待定 · 不含国际机票",
+      "en": "PRICE TBC · INTERNATIONAL FLIGHTS EXCLUDED"
+    },
+    {
+      "key": "上海3晚 + 杭州5晚，含早餐；单人间或双人拼房，房价及拼房条件待确认。",
+      "zh": "上海3晚 + 杭州5晚，含早餐；单人间或双人拼房，房价及拼房条件待确认。",
+      "en": "Three nights in Shanghai and five in Hangzhou, with breakfast. Single or twin-share rooms; rates and sharing arrangements TBC."
+    },
+    {
+      "key": "上海集合，杭州结束。第9天离团机场或车站及接送窗口按航班确认，不默认当天返回上海。",
+      "zh": "上海集合，杭州结束。第9天离团机场或车站及接送窗口按航班确认，不默认当天返回上海。",
+      "en": "Meet in Shanghai and finish in Hangzhou. Day 9 departure airport or station and transfer windows depend on flights; a return to Shanghai is not assumed."
+    },
+    {
+      "key": "讨论版本；日期、企业接待、嘉宾、场地与价格均待确认，不构成预订报价。",
+      "zh": "讨论版本；日期、企业接待、嘉宾、场地与价格均待确认，不构成预订报价。",
+      "en": "Discussion draft. Dates, hosts, guests, venues and prices are provisional; this is not a confirmed booking offer."
+    },
+    {
+      "key": "本地预览已新增强脑科技参访；英文下载文件将在行程确认后同步更新。",
+      "zh": "本地预览已新增强脑科技参访；英文下载文件将在行程确认后同步更新。",
+      "en": "This local preview includes the proposed BrainCo visit. Downloadable English files will be updated once this itinerary revision is agreed."
+    },
+    {
+      "key": "2026活动内容",
+      "zh": "2026活动内容",
+      "en": "What was inside the nine days?"
+    },
+    {
+      "key": "在上海参访企业、探索街区，在南京参加创新交流、团队共创和文化活动。",
+      "zh": "在上海参访企业、探索街区，在南京参加创新交流、团队共创和文化活动。",
+      "en": "Company visits and neighbourhood walks in Shanghai; innovation exchange, team workshops and cultural activities in Nanjing."
+    },
+    {
+      "key": "2026上海与南京之旅参与者",
+      "zh": "2026上海与南京之旅参与者",
+      "en": "Shanghai & Nanjing 2026 participant"
+    },
+    {
+      "key": "参与组织与参访企业",
+      "zh": "参与组织与参访企业",
+      "en": "Organisations & company visits"
+    },
+    {
+      "key": "横向滚动查看机构",
+      "zh": "横向滚动查看机构",
+      "en": "Scroll to explore organisations"
+    },
+    {
+      "key": "关于旅程、企业交流或合作，欢迎写信给我们。",
+      "zh": "关于旅程、企业交流或合作，欢迎写信给我们。",
+      "en": "For questions about the trip, company visits or collaboration, drop us a line."
+    }
+  ],
+  "journey2026": [
+    {
+      "date": "29 MAR",
+      "city": "上海",
+      "location": "Shanghai",
+      "zh": "抵达与欢迎",
+      "theme": "Arrival & welcome",
+      "cn": "入住、项目介绍、破冰交流与欢迎晚餐。",
+      "programme": "Check-in, programme introduction, icebreakers, networking and a welcome dinner."
+    },
+    {
+      "date": "30 MAR",
+      "city": "上海",
+      "location": "Shanghai",
+      "zh": "城市文化与消费创新",
+      "theme": "City culture & consumer innovation",
+      "cn": "外滩、中国新消费品牌探索、南京路自由活动与豫园。",
+      "programme": "The Bund, a consumer brand tour, free time on Nanjing Road and Yu Garden."
+    },
+    {
+      "date": "31 MAR",
+      "city": "上海",
+      "location": "Shanghai",
+      "zh": "数字化与协作机器人",
+      "theme": "Digital transformation & collaborative robotics",
+      "cn": "微创软件（Wicresoft）、节卡机器人（JAKA Robotics）参访及田子坊探索。",
+      "programme": "Visits to Wicresoft and JAKA Robotics, followed by exploration of Tianzifang."
+    },
+    {
+      "date": "01 APR",
+      "city": "上海 → 南京",
+      "location": "Shanghai → Nanjing",
+      "zh": "城市漫步与转场",
+      "theme": "Neighbourhoods & a new city",
+      "cn": "原法租界街区、咖啡与创意空间；乘车前往南京，入住与欢迎晚餐。",
+      "programme": "Historic French Concession streets, cafés and creative spaces; coach transfer to Nanjing, check-in and a welcome dinner."
+    },
+    {
+      "date": "02 APR",
+      "city": "南京",
+      "location": "Nanjing",
+      "zh": "中欧创新交流与工业机器人",
+      "theme": "Innovation exchange & industrial robotics",
+      "cn": "中欧创新与科技交流活动：创业项目路演、投资交流与跨境合作讨论；下午参访埃斯顿自动化。",
+      "programme": "A China–Europe innovation and technology exchange with startup pitches, investor engagement and cross-border discussions; an afternoon visit to ESTUN Automation."
+    },
+    {
+      "date": "03 APR",
+      "city": "南京",
+      "location": "Nanjing",
+      "zh": "高校共创与项目展示",
+      "theme": "University co-creation & project presentations",
+      "cn": "东南大学相关创业项目共创工作坊，分组方案设计、项目路演与评委反馈；TopXGun交流及金陵小城体验。",
+      "programme": "A co-creation workshop for a Southeast University startup, team solution design, pitches and feedback; a visit to TopXGun, and Jinling Town."
+    },
+    {
+      "date": "04 APR",
+      "city": "南京",
+      "location": "Nanjing",
+      "zh": "历史、建筑与秦淮河",
+      "theme": "Heritage, architecture & the Qinhuai River",
+      "cn": "牛首山佛顶宫、夫子庙城市历史探索与秦淮河游船。",
+      "programme": "Usnisa Palace at Niushou Mountain, a history tour around the Confucius Temple and a Qinhuai River boat trip."
+    },
+    {
+      "date": "05 APR",
+      "city": "南京",
+      "location": "Nanjing",
+      "zh": "茶文化与手作体验",
+      "theme": "Tea culture & creative traditions",
+      "cn": "春茶采摘、炒茶与品茶，植物扎染手作和户外自由交流。",
+      "programme": "Spring tea picking, roasting and tasting, plant-based tie-dye and relaxed outdoor conversations."
+    },
+    {
+      "date": "06 APR",
+      "city": "南京",
+      "location": "Nanjing",
+      "zh": "回顾与告别",
+      "theme": "Reflection & farewell",
+      "cn": "酒店退房，告别聚会与旅程回顾。",
+      "programme": "Hotel check-out, a farewell gathering and reflection on the journey."
+    }
+  ]
+}

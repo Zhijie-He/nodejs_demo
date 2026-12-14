@@ -10,7 +10,7 @@ export function enhancePortal(page, isEnglish) {
   const observers = []
   let frame = 0
   const text = (zh, en) => isEnglish ? en : zh
-  const longPage = ['home', 'journey-2026', 'journey-2027'].includes(page)
+  const longPage = page==='home'||Boolean(root.querySelector('.edition-overview'))
   const progress = document.createElement('div')
   progress.className = 'reading-progress'
   progress.setAttribute('aria-hidden', 'true')
@@ -70,7 +70,7 @@ export function enhancePortal(page, isEnglish) {
   }
   if (longPage) {
     const candidates = page === 'home'
-      ? [['.signature-section','项目特色','The experience'],['.journey-directory','选择旅程','Journeys'],['.home-preview','2027概览','2027 overview'],['.home-questions','常见问题','FAQs']]
+      ? [['.signature-section','项目特色','The experience'],['.journey-directory','选择旅程','Journeys'],['.home-preview','旅程概览','Journey overview'],['.home-questions','常见问题','FAQs']]
       : [['.recap-highlights','活动亮点','Highlights'],['.route-chapters','路线概览','Route overview'],['.itinerary-section','每日行程','Daily programme'],['.technology-gallery','企业介绍','Companies'],['.salon-panel','创新沙龙','Innovation salon'],['.practical','费用与安排','Practical details']]
     const nav = document.createElement('nav')
     nav.className = 'section-navigation'

@@ -1,5 +1,6 @@
 const sqlite3 = require('sqlite3').verbose()
-const db = new sqlite3.Database('./database/events.db')
+const path = require('path')
+const db = new sqlite3.Database(process.env.CMS_DB_PATH || path.join(__dirname, 'events.db'))
 
 db.serialize(() => {
   // create events table
