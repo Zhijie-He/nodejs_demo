@@ -1,3 +1,4 @@
+import { readApiResponse } from './readApiResponse.mjs'
 import { API_BASE_URL } from '@/api/config.js'
 
 export async function getUsers() {
@@ -8,13 +9,7 @@ export async function getUsers() {
       Authorization: `Bearer ${token}`
     }
   })
-  const data = await response.json()
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Failed to fetch users')
-  }
-
-  return data
+  return readApiResponse(response, 'Failed to fetch users')
 }
 
 export async function registerUser(user) {
@@ -26,13 +21,7 @@ export async function registerUser(user) {
     body: JSON.stringify(user)
   })
 
-  const data = await response.json()
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Failed to register user')
-  }
-
-  return data
+  return readApiResponse(response, 'Failed to register user')
 }
 
 export async function loginUser(user) {
@@ -44,13 +33,7 @@ export async function loginUser(user) {
     body: JSON.stringify(user)
   })
 
-  const data = await response.json()
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Failed to login')
-  }
-
-  return data
+  return readApiResponse(response, 'Failed to login')
 }
 
 export async function getCurrentUser() {
@@ -62,11 +45,5 @@ export async function getCurrentUser() {
     }
   })
 
-  const data = await response.json()
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Failed to get current user')
-  }
-
-  return data
+  return readApiResponse(response, 'Failed to get current user')
 }
