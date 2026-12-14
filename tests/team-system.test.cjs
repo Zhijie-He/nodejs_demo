@@ -11,6 +11,7 @@ async function draft(token=owner){const r=await call('content/draft','GET',null,
 async function save(id,value,token=owner,version){const current=await draft(token);return call('content/draft','PUT',{updates:[{id,version:version??current.resources.find(r=>r.id===id)?.version??0,value}]},token)}
 test('team system: migration, scoped access, publishing, session revocation and backups',async t=>{
  try{
+  delete process.env.ENABLE_PUBLIC_REGISTRATION
   const hash=await bcrypt.hash(password,4);await run("INSERT INTO users(username,password,role) VALUES('owner',?,'admin')",[hash]);
   const seed=structuredClone(require(root+'/backend/content/default.json'));seed.settings.email='preserved@example.com';
   seed.feedback.push({year:2027,name:'fixture',text:'private-fixture',approved:false})
@@ -25,6 +26,27 @@ test('team system: migration, scoped access, publishing, session revocation and 
    assert.equal(JSON.stringify(result.data).includes('private-fixture'),false)
   })
   await t.test('migration preserves existing content and promotes sole admin',async()=>{assert.equal(original.user.role,'owner');assert.equal(original.content.settings.email,'preserved@example.com');assert.equal(original.content.activities.length,2);assert.ok(fs.readdirSync(process.env.CMS_STORAGE_PATH+'/backups').some(n=>n.startsWith('before-')));assert.equal((await call('content/draft','GET',null,null)).status,401);assert.equal((await call('users/register','POST',{username:'outsider',password})).status,403)})
+  await t.test('self registration never grants studio access',async()=>{
+   process.env.ENABLE_PUBLIC_REGISTRATION='1'
+   const register=body=>call('users/register','POST',body,null)
+   const details={username:'visitor',password}
+   assert.equal((await register({...details,username:' ' })).status,400)
+   assert.equal((await register({...details,password:'short'})).status,400)
+   assert.equal((await register({...details,role:'owner'})).status,400)
+   assert.equal((await register({...details,username:'Admin'})).status,409)
+   assert.equal((await register(details)).status,201)
+   assert.equal((await register({...details,username:'Visitor'})).status,409)
+   const token=await login(details.username)
+   const me=(await call('users/me','GET',null,token)).data
+   assert.equal(me.role,'user')
+   assert.deepEqual(me.activityIds,[])
+   for(const url of ['content/draft','studio/assets','users']) {
+    assert.equal((await call(url,'GET',null,token)).status,403)
+   }
+   assert.equal((await call('users/logout','POST',{},token)).status,200)
+   assert.equal((await call('users/me','GET',null,token)).status,401)
+   delete process.env.ENABLE_PUBLIC_REGISTRATION
+  })
   await t.test('members must change temporary password and only owner manages members',async()=>{for(const role of ['editor','viewer','admin'])assert.equal((await call('users','POST',{username:role,password,role,status:'active',activityIds:[scope.slice(9)]})).status,201);editor=await login('editor');assert.equal((await call('content/draft','GET',null,editor)).status,403);assert.equal((await call('users/password','POST',{currentPassword:password,password:newPassword},editor)).status,200);assert.equal((await call('users/me','GET',null,editor)).status,401);editor=await login('editor',newPassword);viewer=await login('viewer');await call('users/password','POST',{currentPassword:password,password:newPassword},viewer);viewer=await login('viewer',newPassword);assert.equal((await call('users','GET',null,editor)).status,403);const members=(await call('users')).data;editorId=members.find(x=>x.username==='editor').id})
   await t.test('editor is limited to assigned activity; viewer cannot write',async()=>{const state=await draft(editor);assert.equal(state.content.activities.length,1);assert.equal((await save(other,original.content.activities[1],editor,1)).status,403);assert.equal((await save('settings',{email:'stolen@example.com'},editor,1)).status,403);const value=structuredClone(state.content.activities[0]);value.en='Editor updated programme';assert.equal((await save(scope,value,viewer)).status,403);assert.equal((await save(scope,value,editor)).status,200);assert.equal((await call('content/publish','POST',{id:scope,version:2,message:'unauthorized'},editor)).status,403);assert.equal((await call('content/changes/'+encodeURIComponent(other),'GET',null,editor)).status,403)})
   await t.test('concurrent unrelated save succeeds, stale same-resource save fails',async()=>{const state=await draft();const revision=state.resources.find(x=>x.id===scope).version;assert.equal((await save('settings',{email:'new@example.com'})).status,200);const value=structuredClone(state.content.activities.find(x=>'activity:'+x.id===scope));value.zh='测试活动';assert.equal((await save(scope,value,owner,revision)).status,200);assert.equal((await save(scope,value,editor,revision)).status,409)})

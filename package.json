@@ -2,6 +2,8 @@
   "name": "node_demo",
   "version": "1.0.0",
   "scripts": {
+    "local:admin": "node scripts/local.cjs create admin",
+    "local": "node scripts/local.cjs",
     "start": "cd backend && node server.js",
     "dev": "cd backend && node server.js",
     "caddy": "caddy run --config ./Caddyfile",

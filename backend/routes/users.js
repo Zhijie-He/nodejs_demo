@@ -5,7 +5,31 @@ router.use(w(async(req,res,next)=>{await p.ready;res.set('Cache-Control','no-sto
 const owner=(req,res,next)=>req.user.role==='owner'?next():res.status(403).json({error:'只有所有者可以管理团队成员'})
 const password=value=>{if(typeof value!=='string'||value.length<12||Buffer.byteLength(value)>72)p.fail('密码须为12位以上，且不超过72字节')}
 const attempts=new Map()
-router.post('/register',(req,res)=>res.status(403).json({error:'后台账号由所有者创建，不开放注册'}))
+const registrationEnabled = () => process.env.ENABLE_PUBLIC_REGISTRATION === '1'
+router.get('/registration', (req,res)=>res.json({enabled:registrationEnabled()}))
+const registrations = new Map()
+router.post('/register',w(async(req,res)=>{
+ if (!registrationEnabled()) p.fail('当前未开放注册',403)
+ const body = req.body
+ if (!body || typeof body.username !== 'string' ||
+     Object.keys(body).some(k=>!['username','password'].includes(k))) p.fail('注册信息格式错误')
+ const name = body.username.trim()
+ if (!/^[\p{L}\p{N}_.@-]{2,60}$/u.test(name)) p.fail('用户名须为 2–60 位字母、数字或 _ . @ -')
+ if (/^(admin|owner|eucottage-admin)$/i.test(name)) p.fail('此用户名保留给管理账号',409)
+ password(body.password)
+ const now = Date.now()
+ for (const [ip,v] of registrations) if (v.until <= now) registrations.delete(ip)
+ const bucket = registrations.get(req.ip) || {count:0,until:now+60000}
+ if (++bucket.count > 10) p.fail('注册请求过多，请稍后再试',429)
+ registrations.set(req.ip,bucket)
+ const hash = await bcrypt.hash(body.password,12)
+ await p.transaction(async()=>{
+  if (await p.get('SELECT id FROM users WHERE username=? COLLATE NOCASE',[name])) p.fail('用户名已被使用，请更换',409)
+  const result = await p.run("INSERT INTO users(username,password,role,status,activity_ids,created_at) VALUES(?,?,'user','active','[]',?)",[name,hash,new Date().toISOString()])
+  await p.audit({id:result.lastID,username:name},'自主注册','普通账号')
+ })
+ res.status(201).json({ok:true})
+}))
 router.post('/login',w(async(req,res)=>{
  const name=typeof req.body.username==='string'?req.body.username.trim():'';const key=req.ip+'|'+name.toLowerCase(),now=Date.now();for(const [k,v] of attempts)if(v.until<now)attempts.delete(k)
  const previous=attempts.get(key);if(previous?.count>=8)p.fail('尝试次数过多，请15分钟后重试',429)

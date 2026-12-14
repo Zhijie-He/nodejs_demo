@@ -1,3 +1,4 @@
+import { renderRegistration, renderAccount } from './pages/management/account.js'
 import { renderContentPage } from '@/pages/management/contentPage.js'
 import { renderLoginPage, renderPasswordChange } from '@/pages/management/loginPage.js'
 import { renderEventsPage } from '@/pages/management/eventsPage.js'
@@ -17,7 +18,7 @@ async function renderManagement(legacy = false) {
     localStorage.setItem('currentUser', JSON.stringify(user))
     if(user.mustChangePassword){renderPasswordChange();return}
     if(['owner','admin','editor','viewer'].includes(user.role)) { if(legacy) await renderEventsPage(); else await renderContentPage() }
-    else document.getElementById('app').textContent='该账户没有网站管理权限，请联系管理员。'
+    else renderAccount(user)
   } catch (error) {
     localStorage.removeItem('token')
     localStorage.removeItem('currentUser')
@@ -29,6 +30,8 @@ async function startApp() {
   document.body.classList.remove('portal-body')
   const route = window.location.hash.slice(1) || 'home'
 
+  if (route === 'register' && !localStorage.getItem('token')) return renderRegistration()
+  if (route === 'account' || route === 'register') return renderManagement()
   if (route === 'content') { await renderManagement(); return }
   if (route === 'legacy-events') { await renderManagement(true); return }
 
