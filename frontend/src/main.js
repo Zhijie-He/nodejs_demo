@@ -4,7 +4,7 @@ import { renderRegistration, renderLoginPage, renderPasswordChange } from '@/pag
 import { getCurrentUser } from '@/api/usersApi.js'
 import { renderPortalPage } from '@/pages/public/portalPage.js'
 
-const memberRoutes = ['login','account','settings','register','manage','content','legacy-events']
+const memberRoutes = ['login','saved','account','settings','register','manage','content','legacy-events']
 async function startApp() {
   document.body.classList.remove('portal-body')
   const route = location.hash.slice(1) || 'home'
@@ -25,7 +25,7 @@ async function startApp() {
       if (current()) renderSettings(user)
       return
     }
-    if (destination === 'account') {
+    if (destination === 'saved' || destination === 'account') {
       const { renderMemberHome } = await import('./pages/public/memberHome.js')
       if (current()) return await renderMemberHome(user)
       return

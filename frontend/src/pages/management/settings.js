@@ -1,4 +1,4 @@
-import { header } from '../public/portalPage.js'
+import { header, bindHeader } from '../public/portalPage.js'
 import { hasStudio } from './destination.mjs'
 import { text as t, request, clearSession, passField, wireSecrets } from './account.js'
 import { renderLoginPage } from './loginPage.js'
@@ -82,12 +82,7 @@ export function renderSettings(user) {
       </dialog>
     </main>`
   const find = selector => app.querySelector(selector)
-  const menu = find('.menu-toggle')
-  menu.onclick = () => menu.setAttribute('aria-expanded',String(find('#navigation').classList.toggle('is-open')))
-  for(const b of app.querySelectorAll('[data-lang]')) b.onclick=()=>{
-    localStorage.setItem('trip-language',b.dataset.lang)
-    location.reload()
-  }
+  bindHeader()
   const root = find('.preferences')
   const edit = find('#edit')
   const row = find('#display-row')

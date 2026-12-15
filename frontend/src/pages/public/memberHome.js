@@ -1,4 +1,4 @@
-import { header } from './portalPage.js'
+import { header, bindHeader } from './portalPage.js'
 import { escape as esc } from './contentStore.js'
 import { activityStatus } from './activityTemplate.mjs'
 import { clearSession, request, text as t } from '../management/account.js'
@@ -31,12 +31,7 @@ export async function renderMemberHome(user) {
   const root = app.querySelector('.mh')
   const body = root.querySelector('.mh-body')
   const notice = root.querySelector('.mh-notice')
-  const menu = app.querySelector('.menu-toggle')
-  menu.onclick = () => menu.setAttribute('aria-expanded',String(app.querySelector('#navigation').classList.toggle('is-open')))
-  for(const b of app.querySelectorAll('[data-lang]')) b.onclick=()=>{
-    localStorage.setItem('trip-language',b.dataset.lang)
-    location.reload()
-  }
+  bindHeader()
   root.querySelector('#logout').onclick=async e=>{
     e.currentTarget.disabled=true
     try{await request('users/logout','POST',{})}
@@ -70,7 +65,7 @@ export async function renderMemberHome(user) {
   const state=a=>activityStatus(a,t(false,true))
   const days=a=>a.presentation?.blocks?.some(b=>b.enabled&&b.layout==='itinerary')?a.days:[]
   let selected=trips.find(a=>a.id===last)||trips.find(a=>['ongoing','planning'].includes(a.status))||trips[0]
-  let onlySaved=false
+  let onlySaved=location.hash==='#saved'
 
   function dates(value){
     const months=['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -159,6 +154,7 @@ export async function renderMemberHome(user) {
     for(const id of ['all-trips','saved-trips']){
       body.querySelector('#'+id).onclick=()=>{
         onlySaved=id==='saved-trips'
+        history.replaceState(null,'',onlySaved?'#saved':'#account')
         draw()
         body.querySelector('#'+id).focus({preventScroll:true})
       }

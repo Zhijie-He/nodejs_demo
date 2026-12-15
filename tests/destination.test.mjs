@@ -16,3 +16,7 @@ test('ordinary and unknown roles never land in the studio',()=>{
     assert.equal(memberPage('account',role),'account')
   }
 })
+
+test('saved journeys are available from the account menu for members and staff',()=>{
+  for(const role of ['user','owner']) assert.equal(memberPage('saved',role),'saved')
+})

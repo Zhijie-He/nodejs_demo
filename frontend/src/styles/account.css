@@ -49,3 +49,35 @@
  .trip-site .wordmark .brand-wording{display:none}
  .trip-site .language-switch{gap:4px}
 }
+
+/* Shared public navigation */
+.trip-site .header-tools{gap:16px;color:#193d32;font-size:14px;font-weight:550;white-space:nowrap}
+.header-tools details{position:relative}
+.header-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header-tools summary,.header-tools .nav-login{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.header-tools summary::-webkit-details-marker{display:none}
+.header-tools summary svg:last-child{width:14px;height:14px}
+.header-tools details[open] summary svg:last-child{transform:rotate(180deg)}
+.header-tools summary span{max-width:104px;overflow:hidden;text-overflow:ellipsis}
+.header-tools summary b{display:grid;place-items:center;background:#194a3a;color:white;border-radius:50%;width:34px;height:34px;text-transform:uppercase}
+.header-tools .nav-login{padding:0 17px;border:1px solid #ccdcd4;border-radius:24px}
+.header-tools .nav-login:hover,.header-tools .nav-panel :is(a,button):hover{background:#edf5ef}
+.header-tools .nav-panel{position:absolute;right:0;top:calc(100% + 9px);z-index:50;background:white;border:1px solid #e1ebe5;border-radius:16px;padding:7px;width:204px;box-shadow:0 12px 36px #163e3021}
+.nav-language .nav-panel{width:146px}
+.header-tools .nav-panel :is(a,button,strong){display:block;width:100%;padding:11px 13px;text-align:left;border:0;background:none;color:inherit;font:inherit;border-radius:9px;overflow:hidden;text-overflow:ellipsis}
+.header-tools .nav-panel strong{font-weight:700}
+.header-tools .nav-panel [data-signout]{border-top:1px solid #e1ebe5;border-radius:0;margin-top:4px}
+.nav-panel [aria-pressed=true]::after{content:'✓';float:right}
+.header-tools .menu-toggle{width:44px;height:44px;padding:0}
+.header-tools .menu-toggle svg{vertical-align:middle}
+@media(max-width:1100px){
+ .header-tools summary span{max-width:65px}
+}
+@media(max-width:700px){
+ .trip-site .header-tools{gap:2px}
+ .header-tools summary span,.header-tools summary svg:last-child{display:none}
+ .header-tools summary,.header-tools .nav-login{width:44px;padding:0;border:none}
+ .header-tools .nav-login span{display:none}
+ .header-tools :is(.nav-login,.nav-language) svg{width:22px;height:22px}
+ .header-tools .nav-account .nav-panel{right:-42px}
+}

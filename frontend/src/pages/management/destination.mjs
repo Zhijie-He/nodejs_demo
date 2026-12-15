@@ -8,7 +8,7 @@ export function landingPage(role) {
 }
 
 export function memberPage(route, role) {
-  if (route === 'account' || route === 'settings') return route
+  if (route === 'saved' || route === 'account' || route === 'settings') return route
   if (route === 'login' || route === 'register') return landingPage(role)
   return hasStudio(role) ? route : 'account'
 }
