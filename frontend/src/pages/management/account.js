@@ -1,4 +1,3 @@
-import { registerUser } from '../../api/usersApi.js'
 import { readApiResponse } from '../../api/readApiResponse.mjs'
 
 export function text(zh,en) {
@@ -16,15 +15,12 @@ export async function request(path,method,body){
   })
   return readApiResponse(response)
 }
-async function registrationOpen(){
+export async function registrationOpen(){
   const r=await fetch('/api/users/registration',{cache:'no-store'})
   return (await readApiResponse(r)).enabled === true
 }
 export async function showJoin(link){
   try {link.hidden=!(await registrationOpen())} catch {link.hidden=true}
-}
-export function field(name,label){
-  return `<label>${label}<input name="${name}" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>`
 }
 export function passField(name,label,current=false){
   const hint=!current && name==='password' ? `<small>${text('至少 12 位，最多 72 字节','At least 12 characters, up to 72 bytes')}</small>`:''
@@ -84,24 +80,6 @@ export function bind(form,action){
       status.textContent=error instanceof TypeError ? text('连接中断，请检查网络后重试。','Connection lost. Please try again.') : error.message
     }finally{submit.disabled=false}
   }
-}
-export async function renderRegistration(){
-  const form=panel(text('创建个人账号','Create your account'),`
-    ${field('username',text('用户名','Username'))}
-    <small>${text('2–60 位字母、数字或 _ . @ -','2–60 letters, digits or _ . @ -')}</small>
-    ${passField('password',text('密码','Password'))}
-    ${passField('confirm',text('确认密码','Confirm password'))}
-    <button class="submit" disabled>${text('注册','Register')} ↗</button>
-    <a href="#login">${text('已有账号？登录','Already registered? Sign in')}</a>`)
-  bind(form,async ({username,password})=>{
-    await registerUser({username:username.trim(),password})
-    if(form.isConnected)panel(text('注册成功','Account created'),`<a class="submit" href="#login">${text('立即登录','Sign in')} ↗</a>`)
-  })
-  const status=form.querySelector('[role=alert]')
-  try{
-    if(await registrationOpen())form.querySelector('.submit').disabled=false
-    else status.textContent=text('当前未开放注册','Registration is closed')
-  }catch{status.textContent=text('暂时无法确认注册状态，请刷新。','Please reload to check availability.')}
 }
 export function renderAccountError(){
   panel(text('暂时无法加载账号','Account unavailable'),`<button type="button" class="submit">${text('重新加载','Reload')}</button>`).querySelector('button.submit').onclick=()=>location.reload()

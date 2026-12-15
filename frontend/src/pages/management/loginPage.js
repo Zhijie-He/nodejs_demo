@@ -1,9 +1,22 @@
 import { landingPage } from './destination.mjs'
-import { panel, bind, passField, request, clearSession, text, showJoin } from './account.js'
-import { loginUser } from '@/api/usersApi.js'
+import { panel, bind, passField, request, clearSession, text, showJoin, registrationOpen } from './account.js'
+import { loginUser, registerUser } from '@/api/usersApi.js'
 
-export function renderLoginPage(studio = ['#manage','#content','#legacy-events'].includes(location.hash)) {
-  const title = studio ? text('团队登录','Team sign in') : text('欢迎回来','Welcome back')
+export function renderLoginPage() { renderAuth(false) }
+export function renderRegistration() { renderAuth(true) }
+
+function passwordInput(name, label, create) {
+  return `<label for="pw-${name}">${label}</label>
+    <div class="signin-field">${svg('lock')}
+      <input id="pw-${name}" type="password" name="${name}" autocomplete="${create?'new-password':'current-password'}"
+        placeholder="${name==='confirm'?text('请再次输入密码','Repeat your password'):create?text('至少 12 位，最多 72 字节','12 characters minimum, 72 bytes maximum'):text('请输入密码','Enter your password')}"
+        ${create?'minlength="12"':''} required>
+      <button type="button" id="${name==='password'?'reveal':'reveal-confirm'}" aria-controls="pw-${name}" aria-label="${text('显示','Show ')+label}" aria-pressed="false">${svg('eye')}</button>
+    </div>`
+}
+
+function renderAuth(create) {
+  const title = create ? text('创建账号','Create an account') : text('欢迎回来','Welcome back')
   document.title = title+' · EU Cottage'
   document.documentElement.lang = text('zh-CN','en')
   document.body.classList.remove('portal-body')
@@ -20,27 +33,23 @@ export function renderLoginPage(studio = ['#manage','#content','#legacy-events']
     <main>
       <div class="signin-card">
         <aside>
-          <div class="signin-location">${svg('pin')}${text('中国杭州 · 西湖','West Lake · Hangzhou, China')}</div>
           <div class="signin-caption"><span>CHINA TECH TRIP</span>
             <p>${text('从一次相遇，<br>到下一段旅程。','New encounters.<br>New journeys.')}</p>
           </div>
         </aside>
         <section>
-          <form id="admin-login-form">
+          <form id="${create?'register-form':'admin-login-form'}" >
             <h1>${title}</h1>
-            <p class="signin-lead">${studio ? text('登录后进入网站管理工作台。','Sign in to manage website content.') : text('登录 EU Cottage，继续你的科技旅程。','Sign in to EU Cottage to continue your journey.')}</p>
+            <p class="signin-lead">${create ? text('注册 EU Cottage，收藏感兴趣的旅程。','Join EU Cottage to save your favorite journeys.') : text('登录 EU Cottage，继续你的科技旅程。','Sign in to EU Cottage to continue your journey.')}</p>
             <label for="signin-user">${text('用户名','Username')}</label>
             <div class="signin-field">${svg('user')}
               <input id="signin-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${text('请输入用户名','Enter your username')}" required>
             </div>
-            <label for="pw-password">${text('密码','Password')}</label>
-            <div class="signin-field">${svg('lock')}
-              <input id="pw-password" type="password" name="password" autocomplete="current-password" placeholder="${text('请输入密码','Enter your password')}" required>
-              <button type="button" id="reveal" aria-controls="pw-password" aria-label="${text('显示密码','Show password')}" aria-pressed="false">${svg('eye')}</button>
-            </div>
+            ${passwordInput('password',text('密码','Password'),create)}
+            ${create?passwordInput('confirm',text('确认密码','Confirm password'),true):''}
             <p id="login-status" role="alert"></p>
-            <button class="submit" type="submit"><span>${studio?text('登录工作台','Open studio'):text('登录','Sign in')}</span>${svg('next')}</button>
-            ${studio ? `<a class="signin-alt" href="#login">${text('个人账号登录','Personal sign in')}</a>` :
+            <button class="submit" type="submit" ${create?'disabled':''}><span>${create?text('注册','Register'):text('登录','Sign in')}</span>${svg('next')}</button>
+            ${create ? `<div class="signin-alt">${text('已有账号？','Already registered?')} <a href="#login">${text('立即登录','Sign in')}</a></div>` :
             `<div class="signin-alt" hidden id="registration-link">${text('还没有账号？','New to EU Cottage?')} <a href="#register">${text('立即注册','Create an account')}</a></div>`}
           </form>
         </section>
@@ -48,25 +57,31 @@ export function renderLoginPage(studio = ['#manage','#content','#legacy-events']
     </main>
   </div>`
   const form = app.querySelector('form')
-  const reveal = form.querySelector('#reveal')
-  const password = form.elements.password
-  reveal.onclick = () => {
+  for(const reveal of form.querySelectorAll('[aria-controls]')) reveal.onclick = () => {
+    const password = reveal.previousElementSibling
     const visible = password.type === 'password'
     password.type = visible ? 'text' : 'password'
     reveal.innerHTML = svg(visible ? 'hidden' : 'eye')
     reveal.setAttribute('aria-pressed',String(visible))
   }
   app.querySelector('#switch-language').onclick = () => {
-    if(form.querySelector('.submit').disabled)return
+    if(form.getAttribute('aria-busy')==='true')return
     const name = form.elements.username.value
     localStorage.setItem('trip-language',text('en','zh'))
-    renderLoginPage(studio)
+    renderAuth(create)
     app.querySelector('[name=username]').value = name
   }
   form.oninput = () => {
     if(!form.querySelector('.submit').disabled) form.querySelector('#login-status').textContent=''
   }
-  if (!studio) showJoin(form.querySelector('#registration-link'))
+  if (create) {
+    registrationOpen().then(open=>{
+      if(open) form.querySelector('.submit').disabled=false
+      else form.querySelector('#login-status').textContent=text('当前未开放注册','Registration is closed')
+    }).catch(()=>{
+      form.querySelector('#login-status').textContent=text('暂时无法确认注册状态，请刷新。','Please reload to check availability.')
+    })
+  } else showJoin(form.querySelector('#registration-link'))
   bind(form,async ({username,password})=>{
     const button = form.querySelector('.submit')
     const status = form.querySelector('#login-status')
@@ -74,15 +89,31 @@ export function renderLoginPage(studio = ['#manage','#content','#legacy-events']
     const original = label.textContent
     delete status.dataset.success
     status.textContent = ''
-    label.textContent = text('登录中…','Signing in…')
+    form.setAttribute('aria-busy','true')
+    label.textContent = create ? text('注册中…','Registering…') : text('登录中…','Signing in…')
     let result
     try {
-      result = await loginUser({username:username.trim(),password})
+      const credentials = {username:username.trim(),password}
+      if(create){
+        await registerUser(credentials)
+        if(!form.isConnected)return
+        history.replaceState(null,'',location.pathname+location.search+'#login')
+        renderLoginPage()
+        const message=app.querySelector('#login-status')
+        message.dataset.success='true'
+        message.textContent=text('注册成功，请输入密码登录。','Account created. Enter your password to sign in.')
+        app.querySelector('[name=username]').value=credentials.username
+        app.querySelector('[name=password]').focus()
+        return
+      }
+      result = await loginUser(credentials)
     } catch (error) {
       if (error.status === 401) throw new Error(text('用户名或密码错误，或账号已停用。','Incorrect username or password, or account disabled.'))
+      if (create && error.status === 429) throw new Error(text('注册请求过多，请稍后再试。','Too many requests. Try again later.'))
       if (error.status === 429) throw new Error(text('尝试次数过多，请 15 分钟后重试。','Too many attempts. Try again in 15 minutes.'))
       throw error
     } finally {
+      form.removeAttribute('aria-busy')
       label.textContent = original
     }
     if (!form.isConnected) return
@@ -120,7 +151,6 @@ const icons = {
   lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/>',
   eye:'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   hidden:'<path d="M3 3l18 18M9 5q7-2 13 7l-3 4M5 8l-3 4q6 9 14 7"/>',
-  pin:'<path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0116 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   world:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   back:'<path d="M4 12h16M11 5l-7 7 7 7"/>',
   next:'<path d="M4 12h16m-7-7 7 7-7 7"/>'

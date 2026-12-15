@@ -1,6 +1,6 @@
 import { memberPage } from './pages/management/destination.mjs'
-import { renderRegistration, clearSession, renderAccountError } from './pages/management/account.js'
-import { renderLoginPage, renderPasswordChange } from '@/pages/management/loginPage.js'
+import { clearSession, renderAccountError } from './pages/management/account.js'
+import { renderRegistration, renderLoginPage, renderPasswordChange } from '@/pages/management/loginPage.js'
 import { getCurrentUser } from '@/api/usersApi.js'
 import { renderPortalPage } from '@/pages/public/portalPage.js'
 
@@ -10,8 +10,7 @@ async function startApp() {
   const route = location.hash.slice(1) || 'home'
   if (!memberRoutes.includes(route)) return renderPortalPage(route)
   window.scrollTo(0,0)
-  const studio = ['manage','content','legacy-events'].includes(route)
-  const signedOut = () => route === 'register' ? renderRegistration() : renderLoginPage(studio)
+  const signedOut = () => route === 'register' ? renderRegistration() : renderLoginPage()
   if (!localStorage.getItem('token')) return signedOut()
   const current = () => location.hash === '#' + route
   try {
