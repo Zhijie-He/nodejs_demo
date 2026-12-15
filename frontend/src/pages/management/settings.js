@@ -164,6 +164,7 @@ export function renderSettings(user) {
       history.replaceState(null,'',location.pathname+location.search+'#login')
       document.body.classList.remove('portal-body')
       renderLoginPage(false)
+      find('#login-status').dataset.success='true'
       find('#login-status').textContent = t('密码已更新，请重新登录。','Password updated. Please sign in again.')
     } catch(err) { alert.textContent = err.message }
     finally {

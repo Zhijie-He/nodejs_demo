@@ -1,17 +1,90 @@
 import { landingPage } from './destination.mjs'
-import { panel, bind, field, passField, request, clearSession, text, showJoin } from './account.js'
+import { panel, bind, passField, request, clearSession, text, showJoin } from './account.js'
 import { loginUser } from '@/api/usersApi.js'
 
 export function renderLoginPage(studio = ['#manage','#content','#legacy-events'].includes(location.hash)) {
-  const form = panel(studio ? text('团队登录','Team sign in') : text('欢迎回来','Welcome back'), `
-    ${field('username',text('用户名','Username'))}
-    ${passField('password',text('密码','Password'),true)}
-    <button class="submit">${text('登录','Sign in')} ↗</button>
-    <a href="#register" hidden id="registration-link">${text('没有账号？创建个人账号','Create a personal account')}</a>`)
-  form.id='admin-login-form'
-  showJoin(form.querySelector('#registration-link'))
+  const title = studio ? text('团队登录','Team sign in') : text('欢迎回来','Welcome back')
+  document.title = title+' · EU Cottage'
+  document.documentElement.lang = text('zh-CN','en')
+  document.body.classList.remove('portal-body')
+  const app = document.getElementById('app')
+  app.innerHTML = `<div class="signin">
+    <header>
+      <a class="signin-logo" href="#home"><img src="assets/logos/eucottage-brand.png" alt="">
+        <span>EU Cottage<small>CHINA TECH TRIP</small></span>
+      </a>
+      <nav><a href="#home">${svg('back')}${text('返回首页','Home')}</a>
+        <button type="button" id="switch-language">${svg('world')}${text('English','中文')}</button>
+      </nav>
+    </header>
+    <main>
+      <div class="signin-card">
+        <aside>
+          <div class="signin-location">${svg('pin')}${text('中国杭州 · 西湖','West Lake · Hangzhou, China')}</div>
+          <div class="signin-caption"><span>CHINA TECH TRIP</span>
+            <p>${text('从一次相遇，<br>到下一段旅程。','New encounters.<br>New journeys.')}</p>
+          </div>
+        </aside>
+        <section>
+          <form id="admin-login-form">
+            <h1>${title}</h1>
+            <p class="signin-lead">${studio ? text('登录后进入网站管理工作台。','Sign in to manage website content.') : text('登录 EU Cottage，继续你的科技旅程。','Sign in to EU Cottage to continue your journey.')}</p>
+            <label for="signin-user">${text('用户名','Username')}</label>
+            <div class="signin-field">${svg('user')}
+              <input id="signin-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${text('请输入用户名','Enter your username')}" required>
+            </div>
+            <label for="pw-password">${text('密码','Password')}</label>
+            <div class="signin-field">${svg('lock')}
+              <input id="pw-password" type="password" name="password" autocomplete="current-password" placeholder="${text('请输入密码','Enter your password')}" required>
+              <button type="button" id="reveal" aria-controls="pw-password" aria-label="${text('显示密码','Show password')}" aria-pressed="false">${svg('eye')}</button>
+            </div>
+            <p id="login-status" role="alert"></p>
+            <button class="submit" type="submit"><span>${studio?text('登录工作台','Open studio'):text('登录','Sign in')}</span>${svg('next')}</button>
+            ${studio ? `<a class="signin-alt" href="#login">${text('个人账号登录','Personal sign in')}</a>` :
+            `<div class="signin-alt" hidden id="registration-link">${text('还没有账号？','New to EU Cottage?')} <a href="#register">${text('立即注册','Create an account')}</a></div>`}
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>`
+  const form = app.querySelector('form')
+  const reveal = form.querySelector('#reveal')
+  const password = form.elements.password
+  reveal.onclick = () => {
+    const visible = password.type === 'password'
+    password.type = visible ? 'text' : 'password'
+    reveal.innerHTML = svg(visible ? 'hidden' : 'eye')
+    reveal.setAttribute('aria-pressed',String(visible))
+  }
+  app.querySelector('#switch-language').onclick = () => {
+    if(form.querySelector('.submit').disabled)return
+    const name = form.elements.username.value
+    localStorage.setItem('trip-language',text('en','zh'))
+    renderLoginPage(studio)
+    app.querySelector('[name=username]').value = name
+  }
+  form.oninput = () => {
+    if(!form.querySelector('.submit').disabled) form.querySelector('#login-status').textContent=''
+  }
+  if (!studio) showJoin(form.querySelector('#registration-link'))
   bind(form,async ({username,password})=>{
-    const result = await loginUser({username:username.trim(),password})
+    const button = form.querySelector('.submit')
+    const status = form.querySelector('#login-status')
+    const label = button.querySelector('span')
+    const original = label.textContent
+    delete status.dataset.success
+    status.textContent = ''
+    label.textContent = text('登录中…','Signing in…')
+    let result
+    try {
+      result = await loginUser({username:username.trim(),password})
+    } catch (error) {
+      if (error.status === 401) throw new Error(text('用户名或密码错误，或账号已停用。','Incorrect username or password, or account disabled.'))
+      if (error.status === 429) throw new Error(text('尝试次数过多，请 15 分钟后重试。','Too many attempts. Try again in 15 minutes.'))
+      throw error
+    } finally {
+      label.textContent = original
+    }
     if (!form.isConnected) return
     localStorage.setItem('token',result.token)
     localStorage.setItem('currentUser',JSON.stringify(result.user))
@@ -37,6 +110,21 @@ export function renderPasswordChange(required=true) {
     await request('users/password','POST',{currentPassword,password})
     clearSession()
     renderLoginPage()
+    document.querySelector('#login-status').dataset.success='true'
     document.querySelector('#login-status').textContent=text('密码已更新，请重新登录。','Password updated. Please sign in again.')
   })
+}
+
+const icons = {
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0116 0"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/>',
+  eye:'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  hidden:'<path d="M3 3l18 18M9 5q7-2 13 7l-3 4M5 8l-3 4q6 9 14 7"/>',
+  pin:'<path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0116 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  world:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  back:'<path d="M4 12h16M11 5l-7 7 7 7"/>',
+  next:'<path d="M4 12h16m-7-7 7 7-7 7"/>'
+}
+function svg(key){
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>`
 }
