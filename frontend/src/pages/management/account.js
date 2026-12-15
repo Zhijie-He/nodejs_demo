@@ -74,11 +74,14 @@ export function bind(form,action){
     submit.disabled=true
     status.textContent=text('正在处理…','Please wait…')
     try{
-      await action(data)
+      const result = await action(data)
+      if (result?.navigating) return
       status.textContent=''
     }catch(error){
       status.textContent=error instanceof TypeError ? text('连接中断，请检查网络后重试。','Connection lost. Please try again.') : error.message
-    }finally{submit.disabled=false}
+      form.removeAttribute('aria-busy')
+    }
+    submit.disabled=false
   }
 }
 export function renderAccountError(){

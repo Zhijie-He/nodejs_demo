@@ -48,7 +48,7 @@ function renderAuth(create) {
             ${passwordInput('password',text('密码','Password'),create)}
             ${create?passwordInput('confirm',text('确认密码','Confirm password'),true):''}
             <p id="login-status" role="alert"></p>
-            <button class="submit" type="submit" ${create?'disabled':''}><span>${create?text('注册','Register'):text('登录','Sign in')}</span>${svg('next')}</button>
+            <button class="submit" type="submit" ${create?'disabled':''}><span aria-live="polite">${create?text('注册','Register'):text('登录','Sign in')}</span>${svg('next')}</button>
             ${create ? `<div class="signin-alt">${text('已有账号？','Already registered?')} <a href="#login">${text('立即登录','Sign in')}</a></div>` :
             `<div class="signin-alt" hidden id="registration-link">${text('还没有账号？','New to EU Cottage?')} <a href="#register">${text('立即注册','Create an account')}</a></div>`}
           </form>
@@ -121,8 +121,11 @@ function renderAuth(create) {
     localStorage.setItem('currentUser',JSON.stringify(result.user))
     if (result.user.mustChangePassword) return renderPasswordChange()
     const target = '#' + landingPage(result.user.role)
+    label.textContent = text('登录成功，正在加载…','Signed in. Loading…')
+    form.setAttribute('aria-busy','true')
     if (location.hash === target) location.reload()
     else location.replace(target)
+    return { navigating: true }
   })
 }
 
